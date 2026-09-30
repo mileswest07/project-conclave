@@ -356,7 +356,7 @@
 .game-ph .usesAllSprites .item-image.bigocto { background: url("images/mzm_full_spritesheet.png") -630px -378px; }
 .game-mp4b .usesAllSprites .item-image.teleportChip { background: url("images/mzm_full_spritesheet.png") -672px -378px; }
 
-.game-mp2e .usesAllSprites .item-image.spaceJumpBoots { background: url("images/mzm_full_spritesheet.png") 0 -420px; }
+.game-mp2e .usesAllSprites .item-image.spaceJumpBootsE { background: url("images/mzm_full_spritesheet.png") 0 -420px; }
 .game-mp2e .usesAllSprites .item-image.boost { background: url("images/mzm_full_spritesheet.png") -42px -420px; }
 .game-mp2e .usesAllSprites .item-image.cannonball { background: url("images/mzm_full_spritesheet.png") -84px -420px; }
 .game-mp2e .usesAllSprites .item-image.seekerLauncherE { background: url("images/mzm_full_spritesheet.png") -126px -420px; }

@@ -295,12 +295,12 @@
 .item-image.forceBall { background: url("images/placeholders.png") -1550px -650px; }
 .item-image.superBombs { background: url("images/placeholders.png") -1600px -650px; } /* reported unused; upcoming for MSC */
 
-.item-image.highJumpBoots { background: url("images/placeholders.png") 0 -700px; } /* revisit */
-.item-image.highJumpBootsZ { background: url("images/placeholders.png") -50px -700px; }
-.item-image.spinBoost { background: url("images/placeholders.png") -100px -700px; }
-.item-image.psychicBoots { background: url("images/placeholders.png") -150px -700px; }
-.item-image.spaceJumpBoots { background: url("images/placeholders.png") -200px -700px; } /* revisit */
-.item-image.wallJumpBoots { background: url("images/placeholders.png") -250px -700px; } /* revisit */
+.item-image.highJumpBoots { background: url("images/placeholders.png") 0 -700px; }
+.item-image.spinBoost { background: url("images/placeholders.png") -50px -700px; }
+.item-image.psychicBoots { background: url("images/placeholders.png") -100px -700px; }
+.item-image.spaceJumpBoots { background: url("images/placeholders.png") -150px -700px; }
+.item-image.spaceJumpBootsE { background: url("images/placeholders.png") -200px -700px; }
+.item-image.wallJumpBoots { background: url("images/placeholders.png") -250px -700px; }
 .item-image.accelExpansion { background: url("images/placeholders.png") -300px -700px; } /* reported unused; only useful for randos */
 .item-image.speedBooster { background: url("images/placeholders.png") -350px -700px; }
 .item-image.speedBoosterO { background: url("images/placeholders.png") -400px -700px; }

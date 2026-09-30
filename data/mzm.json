@@ -502,7 +502,7 @@
         "nodeType": "upgrade"
       },
       {
-        "id": "highJumpBootsZ",
+        "id": "highJumpBoots",
         "sprite": "high",
         "name": "High Jump Boots",
         "alternateName": "Hi-Jump",

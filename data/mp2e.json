@@ -755,7 +755,7 @@
         "nodeType": "upgrade"
       },
       {
-        "id": "spaceJumpBoots",
+        "id": "spaceJumpBootsE",
         "name": "Space Jump Boots",
         "bg": "00a0e0",
         "itemId": 15,

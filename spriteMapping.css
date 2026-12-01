@@ -69,15 +69,9 @@
 .game-mzm .usesSprite .item-image.unused { background: url("images/mzm_spritesheet.png") -210px -168px; } /* UNUSED */
 
 /********* METROID PRIME (GCN) *********/
-.game-mp .usesAllSprites,
-.game-mp .usesAllSprites.trimmed,
-.game-mp .usesAllSprites.usesSprite { width: 50px; height: 50px; margin: 0; }
-.game-mp .expansion.usesAllSprites,
-.game-mp .expansion.usesAllSprites.trimmed,
-.game-mp .expansion.usesAllSprites.usesSprite { height: 70px; }
 .game-mp .usesAllSprites .item-image,
 .game-mp .usesAllSprites.trimmed .item-image,
-.game-mp .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; margin: 4px; }
+.game-mp .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; left: 0; }
 
 .game-mp .usesSprite:not(.usesAllSprites),
 .game-mp .usesSprite:not(.usesAllSprites):not(.trimmed) .item-image,
@@ -120,7 +114,10 @@
 .game-mp .usesSprite .item-image.ruins { background: url("images/mpswf_spritesheet.png") -256px -192px; } /* UNUSED */
 .game-mp .usesSprite .item-image.missile { background: url("images/mpswf_spritesheet.png") 0 -256px; }
 
-.game-mp .usesAllSprites.trimmed .cipher { width: 50px; height: 50px; margin: 0; }
+.game-mp .trimmed:not(.usesAllSprites) .item-image.superMissileComboP { margin: 7px 3px; left: 0; }
+.game-mp .trimmed:not(.usesAllSprites) .item-image.wavebuster { margin: 7px 0; left: 0; }
+.game-mp .trimmed:not(.usesAllSprites) .item-image.iceSpreader { margin: 7px 7px; left: 0; }
+.game-mp .trimmed:not(.usesAllSprites) .item-image.flamethrower { margin: 7px 4px; left: 0; }
 
 .game-scramble .game-mp .usesAllSprites,
 .game-scramble .game-mp .usesAllSprites.trimmed,
@@ -130,18 +127,12 @@
 .game-scramble .game-mp .expansion.usesAllSprites.usesSprite { height: 64px; }
 .game-scramble .game-mp .usesAllSprites .item-image,
 .game-scramble .game-mp .usesAllSprites.trimmed .item-image,
-.game-scramble .game-mp .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; margin: 0; }
+.game-scramble .game-mp .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; margin: 0; left: 0; }
 
 /********* METROID PRIME 2 ECHOES (GCN) *********/
-.game-mp2e .usesAllSprites,
-.game-mp2e .usesAllSprites.trimmed,
-.game-mp2e .usesAllSprites.usesSprite { width: 50px; height: 50px; margin: 0; }
-.game-mp2e .expansion.usesAllSprites.expansion,
-.game-mp2e .expansion.usesAllSprites.trimmed,
-.game-mp2e .expansion.usesAllSprites.usesSprite { height: 70px; }
 .game-mp2e .usesAllSprites .item-image,
 .game-mp2e .usesAllSprites.trimmed .item-image,
-.game-mp2e .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; margin: 4px; }
+.game-mp2e .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; }
 
 .game-mp2e .usesSprite:not(.usesAllSprites),
 .game-mp2e .usesSprite:not(.trimmed):not(.usesAllSprites) .item-image,
@@ -170,10 +161,6 @@
 .game-mp2e .usesSprite .item-image.morph { background: url("images/mpswf_spritesheet.png") 0 -192px; }
 .game-mp2e .usesSprite .item-image.missile { background: url("images/mpswf_spritesheet.png") 0 -256px; }
 
-.game-mp2e .usesAllSprites.trimmed .energyTaken { width: 50px; height: 50px; margin: 0; }
-.game-mp2e .usesAllSprites.trimmed .energyRestored { width: 50px; height: 50px; margin: 0; }
-.game-mp2e .usesAllSprites.trimmed .skyTempleAccess { width: 50px; height: 50px; margin: 0; }
-
 .game-scramble .game-mp2e .usesAllSprites,
 .game-scramble .game-mp2e .usesAllSprites.trimmed,
 .game-scramble .game-mp2e .usesAllSprites.usesSprite { width: 42px; height: 42px; margin: 0; }
@@ -198,16 +185,38 @@
 .game-p2d .usesSprite .item-image.scan { background: url("images/p2d_spritesheet.png") -84px -84px; }
 .game-p2d .usesSprite .item-image.scanPoint { background: url("images/p2d_spritesheet.png") -126px -84px; }
 
+/********* MPO - METROID PRIME ORIGINS (PC) *********/
+.game-mpo .usesSprite .item-image.missile,
+.game-mpo .usesSprite .item-image.missileExp { background: url("images/mpo_spritesheet.png") 0 0; }
+.game-mpo .usesSprite .item-image.morph { background: url("images/mpo_spritesheet.png") -42px 0; }
+.game-mpo .usesSprite .item-image.barrier { background: url("images/mpo_spritesheet.png") -84px 0; }
+.game-mpo .usesSprite .item-image.wide { background: url("images/mpo_spritesheet.png") -126px 0; }
+.game-mpo .usesSprite .item-image.screw { background: url("images/mpo_spritesheet.png") -168px 0; }
+.game-mpo .usesSprite .item-image.charge { background: url("images/mpo_spritesheet.png") 0 -42px; }
+.game-mpo .usesSprite .item-image.bomb { background: url("images/mpo_spritesheet.png") -42px -42px; }
+.game-mpo .usesSprite .item-image.boost { background: url("images/mpo_spritesheet.png") -84px -42px; }
+.game-mpo .usesSprite .item-image.spider { background: url("images/mpo_spritesheet.png") -126px -42px; }
+.game-mpo .usesSprite .item-image.spreader { background: url("images/mpo_spritesheet.png") -168px -42px; }
+.game-mpo .usesSprite .item-image.jump { background: url("images/mpo_spritesheet.png") 0 -84px; }
+.game-mpo .usesSprite .item-image.wave { background: url("images/mpo_spritesheet.png") -42px -84px; }
+.game-mpo .usesSprite .item-image.super { background: url("images/mpo_spritesheet.png") -84px -84px; }
+.game-mpo .usesSprite .item-image.buster { background: url("images/mpo_spritesheet.png") -126px -84px; }
+.game-mpo .usesSprite .item-image.plasma { background: url("images/mpo_spritesheet.png") -168px -84px; }
+.game-mpo .usesSprite .item-image.ice { background: url("images/mpo_spritesheet.png") 0 -126px; }
+.game-mpo .usesSprite .item-image.gravity { background: url("images/mpo_spritesheet.png") -42px -126px; }
+.game-mpo .usesSprite .item-image.pbomb,
+.game-mpo .usesSprite .item-image.pbe { background: url("images/mpo_spritesheet.png") -84px -126px; }
+.game-mpo .usesSprite .item-image.grapple { background: url("images/mpo_spritesheet.png") -126px -126px; }
+.game-mpo .usesSprite .item-image.incin { background: url("images/mpo_spritesheet.png") -168px -126px; }
+.game-mpo .usesSprite .item-image.phazon { background: url("images/mpo_spritesheet.png") 0 -168px; }
+.game-mpo .usesSprite .item-image.artifact { background: url("images/mpo_spritesheet.png") -42px -168px; }
+.game-mpo .usesSprite .item-image.energy { background: url("images/mpo_spritesheet.png") -84px -168px; }
+.game-mpo .usesSprite .item-image.power { background: url("images/mpo_spritesheet.png") -126px -168px; }
+
 /********* MPH - METROID PRIME: HUNTERS (DS) *********/
-.game-ph .usesAllSprites,
-.game-ph .usesAllSprites.trimmed,
-.game-ph .usesAllSprites.usesSprite { width: 50px; height: 50px; margin: 0; }
-.game-ph .expansion.usesAllSprites.expansion,
-.game-ph .expansion.usesAllSprites.trimmed,
-.game-ph .expansion.usesAllSprites.usesSprite { height: 70px; }
 .game-ph .usesAllSprites .item-image,
 .game-ph .usesAllSprites.trimmed .item-image,
-.game-ph .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; margin: 4px; }
+.game-ph .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; }
 
 .game-ph .usesSprite:not(.usesAllSprites),
 .game-ph .trimmed:not(.usesSprite):not(.usesAllSprites) { width: 50px; }
@@ -262,9 +271,6 @@
 .game-ph .usesSprite .item-image.important { background: url("images/mph_spritesheet.png") -168px -210px; }
 .game-pb .usesSprite .item-image.artifact { background: url("images/mph_spritesheet.png") -210px -210px; }
 
-.game-ph .usesAllSprites.trimmed .alimbicCannon { width: 50px; height: 50px; margin: 0; }
-.game-ph .usesAllSprites.trimmed .oubliette { width: 50px; height: 50px; margin: 0; }
-
 .game-scramble .game-ph .usesAllSprites,
 .game-scramble .game-ph .usesAllSprites.trimmed,
 .game-scramble .game-ph .usesAllSprites.usesSprite { width: 42px; height: 42px; margin: 0; }
@@ -299,12 +305,15 @@
 .game-mp3c .usesSprite .item-image.voucher { background: url("images/mp_spritesheet.png") -256px 0; }
 .game-mp3c .usesSprite .item-image.blueCredit { background: url("images/mp_spritesheet.png") -256px -64px; }
 .game-mp3c .usesSprite .item-image.goldCredit { background: url("images/mp_spritesheet.png") -256px -128px; }
-.game-mp3c .usesSprite.usesAllSprites:not(.trimmed) .voucher { width: 42px; height: 42px; margin: 4px; }
-.game-mp3c .usesSprite.usesAllSprites:not(.trimmed) .blueCredit { width: 42px; height: 42px; margin: 4px; }
-.game-mp3c .usesSprite.usesAllSprites:not(.trimmed) .goldCredit { width: 42px; height: 42px; margin: 4px; }
-.game-mp3c .usesAllSprites.trimmed .theronianBomb { width: 50px; height: 50px; margin: 0; }
+.game-mp3c .usesSprite.usesAllSprites:not(.trimmed) .voucher,
+.game-mp3c .usesSprite.usesAllSprites:not(.trimmed) .blueCredit,
+.game-mp3c .usesSprite.usesAllSprites:not(.trimmed) .goldCredit { width: 42px; height: 42px; margin: 4px; left: 0; }
+
+.game-mp3c .trimmed:not(.usesAllSprites) .item-image.blueCredit { margin: 7px 3px; left: 0; }
+.game-mp3c .trimmed:not(.usesAllSprites) .item-image.goldCredit { margin: 7px 3px; left: 0; }
+
+.game-mp3c .usesAllSprites.trimmed .theronianBomb,
 .game-mp3c .usesAllSprites.trimmed .pirateCode { width: 50px; height: 50px; margin: 0; }
-.game-mp3c .usesAllSprites.trimmed .phaaze { width: 50px; height: 50px; margin: 0; }
 
 /********* METROID PRIME: FEDERATION FORCE (N3DS) *********/
 .game-mpff .usesSprite,
@@ -335,16 +344,7 @@
 .game-mpff .usesSprite .item-image.unused { background: url("images/mpff_spritesheet.png") -192px -192px; } /* UNUSED */
 
 /********* METROID PRIME 4: BEYOND (NS) *********/
-.game-mp4b .usesAllSprites,
-.game-mp4b .usesAllSprites.trimmed,
-.game-mp4b .usesAllSprites.usesSprite { width: 50px; height: 50px; margin: 0; }
-.game-mp4b .expansion.usesAllSprites.expansion,
-.game-mp4b .expansion.usesAllSprites.trimmed,
-.game-mp4b .expansion.usesAllSprites.usesSprite { height: 70px; }
-.game-mp4b .usesAllSprites .item-image,
-.game-mp4b .usesAllSprites.trimmed .item-image,
-.game-mp4b .usesAllSprites.usesSprite .item-image { width: 50px; height: 50px; margin: 0; }
-/* .game-mp4b .usesAllSprites.usesSprite .item-image { width: 42px; height: 42px; margin: 4px; } */ /* RENABLE WHEN MZM sprites are made */
+.game-mp4b .usesSprite:not(.usesAllSprites).trimmed { width: 50px; height: 50px; margin: 0; left: 0; }
 
 /********* M2 - METROID II: RETURN OF SAMUS (GB) *********/
 .game-m2ros .usesSprite .item-image.morph { background: url("images/m2ros_spritesheet.png") 0 0; }
@@ -525,6 +525,10 @@
 .game-sm .usesSprite .item-image.heal { background: url("images/sm_spritesheet.png") -168px -126px; }
 .game-sm .usesSprite .item-image.ammo { background: url("images/sm_spritesheet.png") -210px -126px; }
 .game-sm .usesSprite .item-image.map { background: url("images/sm_spritesheet.png") 0 -168px; }
+.game-sm .usesSprite .item-image.kraid { background: url("images/sm_spritesheet.png") -42px -168px; }
+.game-sm .usesSprite .item-image.phantoon { background: url("images/sm_spritesheet.png") -84px -168px; }
+.game-sm .usesSprite .item-image.draygon { background: url("images/sm_spritesheet.png") -126px -168px; }
+.game-sm .usesSprite .item-image.ridley { background: url("images/sm_spritesheet.png") -168px -168px; }
 .game-sm .usesSprite .item-image.animals { background: url("images/mf_spritesheet.png") -43px -43px; }
 
 /********* METROID: OTHER M (Wii) *********/

@@ -387,10 +387,11 @@ let keyslots = {};
   
   function clickExpansion(e) {
     e.preventDefault();
-    
+    const isBeyondGECCounter = ["mp4b", "scramble"].includes(tracker.currentGame) && e.target.parentElement.id.includes("geCrystal");
     let values = e.target.parentElement.querySelectorAll("p")[0].innerText.split(" ");
     let previous = parseInt(values[0]);
-    let max = parseInt(values[2]);
+    let max = isBeyondGECCounter ? 200 : parseInt(values[2]);
+
     if (e.which === 1) { // left click
       if (previous >= max) {
         if (e.target.parentElement.nextSibling) {
@@ -420,7 +421,15 @@ let keyslots = {};
       }
       recycleTotals(fetchValueById(e.target.parentElement.id, false));
       setKeyslot(e.target.parentElement.id);
-      previous++;
+      if (isBeyondGECCounter) {
+        if (previous >= 100) {
+          previous += 100;
+        } else {
+          previous += 25;
+        }
+      } else {
+        previous++;
+      }
     } else if (e.which === 3) { // right click
       if (previous <= 0) {
         if (e.target.parentElement.previousSibling) {
@@ -449,7 +458,15 @@ let keyslots = {};
       }
       recycleTotals(0 - parseInt(fetchValueById(e.target.parentElement.id, true)));
       setKeyslot(e.target.parentElement.id);
-      previous--;
+      if (isBeyondGECCounter) {
+        if (previous >= 200) {
+          previous -= 100;
+        } else {
+          previous -= 25;
+        }
+      } else {
+        previous--;
+      }
     } else if (e.which == 2) { // middle click
       if (["am2r", "scramble"].includes(tracker.currentGame) && (e.target.parentElement.id.indexOf("expansion-monsterDna") > -1)) {
         let position = tracker.selectedLayout === "5x4" ? 19 : 21;
@@ -465,9 +482,12 @@ let keyslots = {};
     } else {
       return;
     }
-    values[0] = previous;
-
-    e.target.parentElement.querySelectorAll("p")[0].innerText = values.join(" ");
+    if (isBeyondGECCounter) {
+      e.target.parentElement.querySelectorAll("p")[0].innerText = previous + "%";
+    } else {
+      values[0] = previous;
+      e.target.parentElement.querySelectorAll("p")[0].innerText = values.join(" ");
+    }
     if (
       e.target.parentElement.nextSibling &&
       e.target.parentElement.nextSibling.id &&
@@ -716,7 +736,12 @@ let keyslots = {};
     }
     if (elementId !== "-" && element.lookupId !== -1 && (counterAnyway || element.max > 1)) {
       let label = document.createElement("p");
-      label.innerText = element.start + " / " + element.max;
+      const isBeyondGECCounter = ["mp4b"].includes(tracker.currentGame) && elementId === "geCrystal";
+      if (isBeyondGECCounter) {
+        label.innerText = element.start + "%";
+      } else {
+        label.innerText = element.start + " / " + element.max;
+      }
       wrapper.appendChild(label);
     }
     

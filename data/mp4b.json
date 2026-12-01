@@ -3,6 +3,37 @@
     "checklistLayouts": {
       "4x8": [
         {
+          "lookupId": 9,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
+          "value": 0,
+          "start": 0,
+          "max": 2,
+          "segments": [
+            {
+              "lookupId": 10,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 59,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "lookupId": 11,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
           "lookupId": 12,
           "value": 0,
           "start": 0,
@@ -14,63 +45,7 @@
           "max": 2,
           "segments": [
             {
-              "lookupId": 13,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 53,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            }
-          ]
-        },
-        {
-          "lookupId": 14,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 15,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "value": 0,
-          "start": 0,
-          "max": 2,
-          "segments": [
-            {
-              "lookupId": 18,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 49,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            }
-          ]
-        },
-        {
-          "lookupId": 17,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "value": 0,
-          "start": 0,
-          "max": 2,
-          "segments": [
-            {
-              "lookupId": 20,
+              "lookupId": 15,
               "value": 0,
               "start": 0,
               "max": 1
@@ -84,7 +59,7 @@
           ]
         },
         {
-          "lookupId": 21,
+          "lookupId": 14,
           "value": 0,
           "start": 0,
           "max": 1
@@ -92,22 +67,49 @@
         {
           "value": 0,
           "start": 0,
+          "max": 2,
+          "segments": [
+            {
+              "lookupId": 17,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 60,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "lookupId": 19,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Carvex Defeated"
+        },
+        {
+          "value": 0,
+          "start": 0,
           "max": 3,
           "segments": [
             {
-              "lookupId": 22,
+              "lookupId": 20,
               "value": 0,
               "start": 0,
               "max": 1
             },
             {
-              "lookupId": 40,
+              "lookupId": 44,
               "value": 0,
               "start": 0,
               "max": 1
             },
             {
-              "lookupId": 56,
+              "lookupId": 62,
               "value": 0,
               "start": 0,
               "max": 1
@@ -120,7 +122,79 @@
           "max": 2,
           "segments": [
             {
-              "lookupId": 23,
+              "lookupId": 21,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 45,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "lookupId": 26,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Xelios Defeated"
+        },
+        {
+          "value": 0,
+          "start": 0,
+          "max": 4,
+          "segments": [
+            {
+              "lookupId": 27,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 28,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 31,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 32,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "lookupId": 35,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
+          "lookupId": 39,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Keratos Defeated"
+        },
+        {
+          "value": 0,
+          "start": 0,
+          "max": 4,
+          "segments": [
+            {
+              "lookupId": 40,
               "value": 0,
               "start": 0,
               "max": 1
@@ -130,120 +204,54 @@
               "value": 0,
               "start": 0,
               "max": 1
-            }
-          ]
-        },
-        {
-          "lookupId": 24,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "value": 0,
-          "start": 0,
-          "max": 4,
-          "segments": [
+            },
             {
-              "lookupId": 25,
+              "lookupId": 42,
               "value": 0,
               "start": 0,
               "max": 1
             },
-            {
-              "lookupId": 26,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 29,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 30,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            }
-          ]
-        },
-        {
-          "lookupId": 32,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 35,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "value": 0,
-          "start": 0,
-          "max": 4,
-          "segments": [
-            {
-              "lookupId": 36,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 37,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 38,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            },
-            {
-              "lookupId": 39,
-              "value": 0,
-              "start": 0,
-              "max": 1
-            }
-          ]
-        },
-        {
-          "lookupId": 42,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "value": 0,
-          "start": 0,
-          "max": 4,
-          "segments": [
             {
               "lookupId": 43,
               "value": 0,
               "start": 0,
               "max": 1
-            },
+            }
+          ]
+        },
+        {
+          "lookupId": 47,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Phenoros Defeated"
+        },
+        {
+          "value": 0,
+          "start": 0,
+          "max": 4,
+          "segments": [
             {
-              "lookupId": 44,
+              "lookupId": 48,
               "value": 0,
               "start": 0,
               "max": 1
             },
             {
-              "lookupId": 46,
+              "lookupId": 49,
               "value": 0,
               "start": 0,
               "max": 1
             },
             {
-              "lookupId": 47,
+              "lookupId": 50,
+              "value": 0,
+              "start": 0,
+              "max": 1
+            },
+            {
+              "lookupId": 51,
               "value": 0,
               "start": 0,
               "max": 1
@@ -251,73 +259,75 @@
           ]
         },
         {
-          "lookupId": 48,
+          "lookupId": 53,
           "value": 0,
           "start": 0,
           "max": 1
         },
         {
-          "lookupId": 50,
+          "lookupId": 56,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Omega Griever Defeated"
+        },
+        {
+          "lookupId": 61,
           "value": 0,
           "start": 0,
           "max": 1
         },
         {
-          "lookupId": 55,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 16,
+          "lookupId": 13,
           "value": 0,
           "start": 1,
           "max": 14
         },
         {
-          "lookupId": 19,
+          "lookupId": 16,
           "value": 0,
           "start": 0,
-          "max": 48
+          "max": 49
         },
         {
-          "lookupId": 27,
+          "lookupId": 29,
           "value": 0,
           "start": 0,
           "max": 38
         },
         {
-          "lookupId": 28,
+          "lookupId": 30,
           "value": 0,
           "start": 0,
           "max": 6
         },
         {
-          "lookupId": 51,
+          "lookupId": 57,
           "value": 0,
           "start": 0,
           "max": 5
         },
         {
-          "lookupId": 31,
+          "lookupId": 33,
           "value": 0,
           "start": 0,
           "max": 3
         },
         {
-          "lookupId": 33,
+          "lookupId": 36,
           "value": 0,
           "start": 5,
           "max": 7
         },
         {
-          "lookupId": 34,
+          "lookupId": 37,
           "value": 0,
           "start": 3,
           "max": 7
         },
         {
-          "lookupId": 52,
+          "lookupId": 58,
           "value": 0,
           "start": 0,
           "max": 8
@@ -328,19 +338,19 @@
           "max": 3,
           "segments": [
             {
-              "lookupId": 57,
+              "lookupId": 63,
               "value": 0,
               "start": 0,
               "max": 1
             },
             {
-              "lookupId": 58,
+              "lookupId": 64,
               "value": 0,
               "start": 0,
               "max": 1
             },
             {
-              "lookupId": 59,
+              "lookupId": 65,
               "value": 0,
               "start": 0,
               "max": 6
@@ -348,13 +358,13 @@
           ]
         },
         {
-          "lookupId": 60,
+          "lookupId": 66,
           "value": 0,
           "start": 0,
           "max": 5
         },
         {
-          "lookupId": 61,
+          "lookupId": 67,
           "value": 0,
           "start": 0,
           "max": 1
@@ -362,63 +372,7 @@
       ],
       "9x4": [
         {
-          "lookupId": 12,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 22,
-          "value": 0,
-          "start": 0,
-          "max": 1,
-          "over": "Z_Orb",
-          "overText": "Vi-O-La registered"
-        },
-        {
-          "lookupId": 40,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 56,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "id": "-"
-        },
-        {
-          "lookupId": 21,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 35,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 48,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 50,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "id": "-"
-        },
-        {
-          "lookupId": 53,
+          "lookupId": 9,
           "value": 0,
           "start": 0,
           "max": 1
@@ -427,55 +381,60 @@
           "lookupId": 20,
           "value": 0,
           "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 18,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 49,
-          "value": 0,
-          "start": 0,
-          "max": 1
-        },
-        {
-          "lookupId": 26,
-          "value": 0,
-          "start": 0,
           "max": 1,
-          "over": "Z_Mirror",
-          "overText": "Fire Chip collected"
-        },
-        {
-          "lookupId": 37,
-          "value": 0,
-          "start": 0,
-          "max": 1,
-          "over": "Z_Mirror",
-          "overText": "Ice Chip collected"
+          "over": "Z_Orb",
+          "overText": "Vi-O-La registered"
         },
         {
           "lookupId": 44,
           "value": 0,
           "start": 0,
-          "max": 1,
-          "over": "Z_Mirror",
-          "overText": "Thunder Chip collected"
+          "max": 1
         },
         {
-          "id": "-"
-        },
-        {
-          "lookupId": 15,
+          "lookupId": 62,
           "value": 0,
           "start": 0,
           "max": 1
         },
         {
-          "lookupId": 24,
+          "id": "-"
+        },
+        {
+          "lookupId": 19,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Carvex Defeated"
+        },
+        {
+          "lookupId": 39,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Keratos Defeated"
+        },
+        {
+          "lookupId": 53,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
+          "lookupId": 56,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Omega Griever Defeated"
+        },
+        {
+          "id": "-"
+        },
+        {
+          "lookupId": 59,
           "value": 0,
           "start": 0,
           "max": 1
@@ -487,33 +446,80 @@
           "max": 1
         },
         {
-          "lookupId": 32,
+          "lookupId": 15,
           "value": 0,
           "start": 0,
           "max": 1
         },
         {
-          "lookupId": 42,
+          "lookupId": 54,
           "value": 0,
           "start": 0,
           "max": 1
+        },
+        {
+          "lookupId": 28,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "Z_Mirror",
+          "overText": "Fire Chip collected"
+        },
+        {
+          "lookupId": 41,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "Z_Mirror",
+          "overText": "Ice Chip collected"
+        },
+        {
+          "lookupId": 49,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "Z_Mirror",
+          "overText": "Thunder Chip collected"
         },
         {
           "id": "-"
         },
         {
-          "lookupId": 55,
+          "lookupId": 12,
           "value": 0,
           "start": 0,
           "max": 1
         },
         {
-          "lookupId": 58,
+          "lookupId": 26,
           "value": 0,
           "start": 0,
           "max": 1,
-          "over": "Z_Mirror",
-          "overText": "Teleporter Chip collected"
+          "over": "F_Boss",
+          "overText": "Xelios Defeated"
+        },
+        {
+          "lookupId": 14,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
+          "lookupId": 35,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
+          "lookupId": 47,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "F_Boss",
+          "overText": "Phenoros Defeated"
+        },
+        {
+          "id": "-"
         },
         {
           "lookupId": 61,
@@ -522,55 +528,69 @@
           "max": 1
         },
         {
-          "lookupId": 16,
+          "lookupId": 64,
+          "value": 0,
+          "start": 0,
+          "max": 1,
+          "over": "Z_Mirror",
+          "overText": "Teleporter Chip collected"
+        },
+        {
+          "lookupId": 67,
+          "value": 0,
+          "start": 0,
+          "max": 1
+        },
+        {
+          "lookupId": 13,
           "value": 0,
           "start": 1,
           "max": 14
         },
         {
-          "lookupId": 19,
+          "lookupId": 16,
           "value": 0,
           "start": 0,
-          "max": 48
+          "max": 49
         },
         {
-          "lookupId": 27,
+          "lookupId": 29,
           "value": 0,
           "start": 0,
           "max": 38
         },
         {
-          "lookupId": 28,
+          "lookupId": 30,
           "value": 0,
           "start": 0,
           "max": 6
         },
         {
-          "lookupId": 51,
+          "lookupId": 57,
           "value": 0,
           "start": 0,
           "max": 5
         },
         {
-          "lookupId": 31,
+          "lookupId": 33,
           "value": 0,
           "start": 0,
           "max": 3
         },
         {
-          "lookupId": 52,
+          "lookupId": 58,
           "value": 0,
           "start": 0,
           "max": 8
         },
         {
-          "lookupId": 59,
+          "lookupId": 65,
           "value": 0,
           "start": 0,
           "max": 6
         },
         {
-          "lookupId": 60,
+          "lookupId": 66,
           "value": 0,
           "start": 0,
           "max": 5
@@ -623,66 +643,45 @@
         "nodeType": "upgrade"
       },
       {
-        "id": "spaceJumpBoots",
-        "name": "Space Jump Boots",
-        "bg": "00a0e0",
-        "itemId": 7,
-        "nodeType": "upgrade"
-      },
-      {
         "id": "morphBall",
         "name": "Morph Ball",
         "bg": "d8a480",
-        "itemId": 8,
-        "nodeType": "upgrade"
-      },
-      {
-        "id": "bombZ",
-        "name": "Bomb",
-        "bg": "3800a8",
-        "itemId": 9,
+        "itemId": 7,
         "nodeType": "upgrade"
       },
       {
         "id": "springBallA",
         "name": "Spring Ball",
         "bg": "886848",
-        "itemId": 10,
-        "nodeType": "upgrade"
-      },
-      {
-        "id": "boostBall",
-        "name": "Boost Ball",
-        "bg": "ff0094",
-        "itemId": 11,
+        "itemId": 8,
         "nodeType": "upgrade"
       },
       {
         "id": "psychicCrystal",
         "name": "Psychic Crystal",
         "bg": "887878",
-        "itemId": 12,
+        "itemId": 9,
         "nodeType": "upgrade"
       },
       {
         "id": "psychicBeamA",
         "name": "Psychic Beam",
         "bg": "ffb508",
-        "itemId": 13,
+        "itemId": 10,
         "nodeType": "upgrade"
       },
       {
         "id": "chargeBeamB",
         "name": "Psychic Charge Beam",
         "bg": "808000",
-        "itemId": 14,
+        "itemId": 11,
         "nodeType": "upgrade"
       },
       {
         "id": "psychicVisor",
         "name": "Psychic Visor",
         "bg": "bca470",
-        "itemId": 15,
+        "itemId": 12,
         "nodeType": "upgrade"
       },
       {
@@ -690,21 +689,21 @@
         "name": "Energy Tanks",
         "singleItemName": "Energy Tank",
         "bg": "78a4bc",
-        "itemId": 16,
+        "itemId": 13,
         "nodeType": "expansion"
       },
       {
         "id": "psychicGlove",
         "name": "Psychic Glove",
         "bg": "fcc4d8",
-        "itemId": 17,
+        "itemId": 14,
         "nodeType": "upgrade"
       },
       {
         "id": "missileLauncherB",
         "name": "Missile Launcher",
         "bg": "d82800",
-        "itemId": 18,
+        "itemId": 15,
         "nodeType": "upgrade"
       },
       {
@@ -712,217 +711,287 @@
         "name": "Missile Expansions",
         "singleItemName": "Missile Expansion",
         "bg": "d82800",
-        "itemId": 19,
+        "itemId": 16,
         "nodeType": "expansion"
       },
       {
         "id": "controlBeam",
         "name": "Control Beam",
         "bg": "6f3198",
-        "itemId": 20,
+        "itemId": 17,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "bombZ",
+        "name": "Bomb",
+        "bg": "3800a8",
+        "itemId": 18,
         "nodeType": "upgrade"
       },
       {
         "id": "bombB",
         "name": "Psychic Bombs",
         "bg": "3800a8",
-        "itemId": 21,
+        "itemId": 19,
         "nodeType": "upgrade"
       },
       {
         "id": "nanoSuit",
         "name": "Vi-O-La Suit",
         "bg": "6c0204",
-        "itemId": 22,
+        "itemId": 20,
         "nodeType": "upgrade"
       },
       {
         "id": "bike",
         "name": "Vi-O-La",
         "bg": "cd93ce",
+        "itemId": 21,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "bikeBoost",
+        "name": "Vi-O-La Boost",
+        "bg": "cd93ce",
+        "itemId": 22,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "bikeSlide",
+        "name": "Vi-O-La Boost Slide",
+        "bg": "cd93ce",
         "itemId": 23,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "bikeProjectile",
+        "name": "Vi-O-La Projectile",
+        "bg": "cd93ce",
+        "itemId": 24,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "spaceJumpBoots",
+        "name": "Space Jump Boots",
+        "bg": "00a0e0",
+        "itemId": 25,
         "nodeType": "upgrade"
       },
       {
         "id": "psychicBoots",
         "name": "Psychic Boots",
         "bg": "00a0e0",
-        "itemId": 24,
+        "itemId": 26,
         "nodeType": "upgrade"
       },
       {
         "id": "fireChip",
         "name": "Fire Chip",
         "bg": "ff4a4a",
-        "itemId": 25,
+        "itemId": 27,
         "nodeType": "upgrade"
       },
       {
         "id": "fireShot",
         "name": "Fire Shot",
         "bg": "ff4a4a",
-        "itemId": 26,
+        "itemId": 28,
         "nodeType": "upgrade"
       },
       {
         "id": "shotExpansion",
         "name": "Shot Expansion",
         "bg": "7f2800",
-        "itemId": 27,
+        "itemId": 29,
         "nodeType": "expansion"
       },
       {
         "id": "shotExpansionL",
         "name": "Large Shot Expansion",
         "bg": "007098",
-        "itemId": 28,
+        "itemId": 30,
         "nodeType": "expansion"
       },
       {
         "id": "fireCharge",
         "name": "Charged Fire Shot",
         "bg": "ff4a4a",
-        "itemId": 29,
+        "itemId": 31,
         "nodeType": "upgrade"
       },
       {
         "id": "fireSuper",
         "name": "Super Fire Shot",
         "bg": "ff4a4a",
-        "itemId": 30,
+        "itemId": 32,
         "nodeType": "upgrade"
       },
       {
         "id": "boostExpansion",
         "name": "Vi-O-La Boost Expansion",
         "bg": "cd93ce",
-        "itemId": 31,
+        "itemId": 33,
         "nodeType": "expansion"
+      },
+      {
+        "id": "grappleLasso",
+        "name": "Grapple Lasso",
+        "bg": "ff7b7b",
+        "itemId": 34,
+        "nodeType": "upgrade"
       },
       {
         "id": "psychicLasso",
         "name": "Psychic Lasso",
         "bg": "ff7b7b",
-        "itemId": 32,
+        "itemId": 35,
         "nodeType": "upgrade"
       },
       {
         "id": "tkCodeA",
         "name": "TK Code 1",
         "bg": "887878",
-        "itemId": 33,
+        "itemId": 36,
         "nodeType": "expansion"
       },
       {
         "id": "tkCodeB",
         "name": "TK Code 2",
         "bg": "887878",
-        "itemId": 34,
+        "itemId": 37,
         "nodeType": "expansion"
+      },
+      {
+        "id": "boostBall",
+        "name": "Boost Ball",
+        "bg": "ff0094",
+        "itemId": 38,
+        "nodeType": "upgrade"
       },
       {
         "id": "boostBallB",
         "name": "Psychic Boost Ball",
         "bg": "ff0094",
-        "itemId": 35,
+        "itemId": 39,
         "nodeType": "upgrade"
       },
       {
         "id": "iceChip",
         "name": "Ice Chip",
         "bg": "2038ec",
-        "itemId": 36,
+        "itemId": 40,
         "nodeType": "upgrade"
       },
       {
         "id": "iceShot",
         "name": "Ice Shot",
         "bg": "2038ec",
-        "itemId": 37,
+        "itemId": 41,
         "nodeType": "upgrade"
       },
       {
         "id": "iceCharge",
         "name": "Charged Ice Shot",
         "bg": "2038ec",
-        "itemId": 38,
+        "itemId": 42,
         "nodeType": "upgrade"
       },
       {
         "id": "iceSuper",
         "name": "Super Ice Shot",
         "bg": "2038ec",
-        "itemId": 39,
+        "itemId": 43,
         "nodeType": "upgrade"
       },
       {
         "id": "nanoICSuit",
         "name": "Vi-O-La IC Suit",
         "bg": "ff7e00",
-        "itemId": 40,
+        "itemId": 44,
         "nodeType": "upgrade"
       },
       {
         "id": "hoverBike",
         "name": "Vi-O-La IC",
         "bg": "ff7e00",
-        "itemId": 41,
+        "itemId": 45,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "grappleBeam",
+        "name": "Grapple Beam",
+        "bg": "00e8d8",
+        "itemId": 46,
         "nodeType": "upgrade"
       },
       {
         "id": "grappleBeamB",
         "name": "Psychic Grapple",
         "bg": "00e8d8",
-        "itemId": 42,
+        "itemId": 47,
         "nodeType": "upgrade"
       },
       {
         "id": "thunderChip",
         "name": "Thunder Chip",
         "bg": "ffbc15",
-        "itemId": 43,
+        "itemId": 48,
         "nodeType": "upgrade"
       },
       {
         "id": "thunderShot",
         "name": "Thunder Shot",
         "bg": "ffbc15",
-        "itemId": 44,
+        "itemId": 49,
         "nodeType": "upgrade"
       },
       {
         "id": "thunderCharge",
         "name": "Charged Thunder Shot",
         "bg": "ffbc15",
-        "itemId": 46,
+        "itemId": 50,
         "nodeType": "upgrade"
       },
       {
         "id": "thunderSuper",
         "name": "Super Thunder Shot",
         "bg": "ffbc15",
-        "itemId": 47,
+        "itemId": 51,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "spiderBallP",
+        "name": "Spider Ball",
+        "bg": "007f0e",
+        "itemId": 52,
         "nodeType": "upgrade"
       },
       {
         "id": "spiderBallB",
         "name": "Psychic Spider Ball",
         "bg": "007f0e",
-        "itemId": 48,
+        "itemId": 53,
         "nodeType": "upgrade"
       },
       {
         "id": "superMissileB",
         "name": "Super Missile",
         "bg": "402c00",
-        "itemId": 49,
+        "itemId": 54,
+        "nodeType": "upgrade"
+      },
+      {
+        "id": "powerBombPR",
+        "name": "Power Bomb",
+        "bg": "98b830",
+        "itemId": 55,
         "nodeType": "upgrade"
       },
       {
         "id": "powerBombB",
         "name": "Psychic Power Bomb",
         "bg": "98b830",
-        "itemId": 50,
+        "itemId": 56,
         "nodeType": "upgrade"
       },
       {
@@ -931,56 +1000,56 @@
         "singleItemName": "Psychic Power Bomb Expansion",
         "alreadyHasMainItem": true,
         "bg": "98b830",
-        "itemId": 51,
+        "itemId": 57,
         "nodeType": "expansion"
       },
       {
         "id": "geCrystal",
         "name": "Green Energy Crystals",
         "bg": "008080",
-        "itemId": 52,
+        "itemId": 58,
         "nodeType": "expansion"
       },
       {
         "id": "psychicBeamB",
         "name": "Psychic Beam Upgrade",
         "bg": "ffb508",
-        "itemId": 53,
+        "itemId": 59,
         "nodeType": "upgrade"
       },
       {
         "id": "controlBeamBoost",
         "name": "Control Beam Boost",
         "bg": "6f3198",
-        "itemId": 54,
+        "itemId": 60,
         "nodeType": "upgrade"
       },
       {
         "id": "geCrystalFinder",
         "name": "Green Energy Crystal Finder",
         "bg": "a8d818",
-        "itemId": 55,
+        "itemId": 61,
         "nodeType": "upgrade"
       },
       {
         "id": "legacySuit",
         "name": "Legacy Suit",
         "bg": "ffff80",
-        "itemId": 56,
+        "itemId": 62,
         "nodeType": "upgrade"
       },
       {
         "id": "teleportChip",
         "name": "Teleporter Chip",
         "bg": "887878",
-        "itemId": 57,
+        "itemId": 63,
         "nodeType": "upgrade"
       },
       {
         "id": "teleporterPatch",
         "name": "Teleporter Patches",
         "bg": "887878",
-        "itemId": 58,
+        "itemId": 64,
         "nodeType": "expansion"
       },
       {
@@ -988,7 +1057,7 @@
         "name": "Mech Parts",
         "singleItemName": "Mech Part",
         "bg": "008080",
-        "itemId": 59,
+        "itemId": 65,
         "nodeType": "expansion"
       },
       {
@@ -996,14 +1065,14 @@
         "name": "Master Teleporter Keys",
         "singleItemName": "Master Teleporter Key",
         "bg": "008080",
-        "itemId": 60,
+        "itemId": 66,
         "nodeType": "artifact"
       },
       {
         "id": "memoryFruit",
         "name": "Memory Fruit",
         "bg": "008080",
-        "itemId": 61,
+        "itemId": 67,
         "nodeType": "artifact"
       }
     ],

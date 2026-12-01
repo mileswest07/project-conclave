@@ -62,7 +62,7 @@
 .game-ph .usesAllSprites .item-image.missile,
 .game-mp4b .usesAllSprites .item-image.missileLauncherB { background: url("images/mzm_full_spritesheet.png") -546px 0; }
 .game-ph .usesAllSprites .item-image.power { background: url("images/mzm_full_spritesheet.png") -588px 0; }
-/*.game-ph .usesAllSprites .item-image.shieldKey { background: url("images/mzm_full_spritesheet.png") -630px 0; }*/
+.game-ph .usesAllSprites .item-image.shieldKey { background: url("images/mzm_full_spritesheet.png") -630px 0; }
 .game-mp4b .usesAllSprites .item-image.fireChip { background: url("images/mzm_full_spritesheet.png") -672px 0; }
 
 .game-m1 .usesAllSprites .item-image.barrier,
@@ -152,7 +152,8 @@
 /*.game-mp .usesAllSprites .item-image.scanA { background: url("images/mzm_full_spritesheet.png") -378px -84px; }*/
 /*.game-mp .usesAllSprites .item-image.thermalA { background: url("images/mzm_full_spritesheet.png") -420px -84px; }*/
 /*.game-mp .usesAllSprites .item-image.xrayA { background: url("images/mzm_full_spritesheet.png") -462px -84px; }*/
-.game-mp .usesAllSprites .item-image.spider { background: url("images/mzm_full_spritesheet.png") -504px -84px; }
+.game-mp .usesAllSprites .item-image.spider,
+.game-mp4b .usesAllSprites .item-image.spiderBallP { background: url("images/mzm_full_spritesheet.png") -504px -84px; }
 .game-mp .usesAllSprites .item-image.spaceJumpBoots,
 .game-mp3c .usesAllSprites .item-image.spaceJumpBoots,
 .game-mp4b .usesAllSprites .item-image.spaceJumpBoots { background: url("images/mzm_full_spritesheet.png") -546px -84px; }
@@ -190,7 +191,8 @@
 .game-ph .usesAllSprites .item-image.bomb,
 .game-mp4b .usesAllSprites .item-image.bombZ { background: url("images/mzm_full_spritesheet.png") -504px -126px; }
 /*.game-mp .usesAllSprites .item-image.grappleBeamP,*/
-.game-mp .usesAllSprites .item-image.grappleBeamPR { background: url("images/mzm_full_spritesheet.png") -546px -126px; }
+.game-mp .usesAllSprites .item-image.grappleBeamPR,
+.game-mp4b .usesAllSprites .item-image.grappleBeam { background: url("images/mzm_full_spritesheet.png") -546px -126px; }
 .game-ph .usesAllSprites .item-image.jud { background: url("images/mzm_full_spritesheet.png") -588px -126px; }
 .game-ph .usesAllSprites .item-image.al1 { background: url("images/mzm_full_spritesheet.png") -630px -126px; }
 .game-mp4b .usesAllSprites .item-image.iceChip { background: url("images/mzm_full_spritesheet.png") -672px -126px; }
@@ -199,8 +201,9 @@
 .game-md .usesAllSprites .item-image.iceMissileD,
 .game-mp3c .usesAllSprites .item-image.iceMissileC { background: url("images/mzm_full_spritesheet.png") 0 -168px; }
 .game-mf .usesAllSprites .item-image.diffusion { background: url("images/mzm_full_spritesheet.png") -42px -168px; }
-/*.game-mp3c .usesAllSprites .item-image.blueCredit { background: url("images/mzm_full_spritesheet.png") -84px -168px; }*/
-.game-mf .usesAllSprites .item-image.pbombData { background: url("images/mzm_full_spritesheet.png") -126px -168px; }
+.game-mp3c .usesAllSprites .item-image.blueCredit { background: url("images/mzm_full_spritesheet.png") -84px -168px; }
+.game-mf .usesAllSprites .item-image.pbombData,
+.game-mp4b .usesAllSprites .item-image.powerBombPR { background: url("images/mzm_full_spritesheet.png") -126px -168px; }
 .game-msr .usesAllSprites .item-image.charge,
 .game-sm .usesAllSprites .item-image.charge,
 .game-mf .usesAllSprites .item-image.chargeBeam,
@@ -310,7 +313,7 @@
 .game-mp2e .usesAllSprites .item-image.gravityBoost { background: url("images/mzm_full_spritesheet.png") -378px -294px; }
 .game-mp2e .usesAllSprites .item-image.lightSuit { background: url("images/mzm_full_spritesheet.png") -420px -294px; }
 .game-mp2e .usesAllSprites .item-image.superMissileComboE { background: url("images/mzm_full_spritesheet.png") -462px -294px; }
-/*.game-pb .usesAllSprites .item-image.special { background: url("images/mzm_full_spritesheet.png") -504px -294px; }*/
+.game-pb .usesAllSprites .item-image.special { background: url("images/mzm_full_spritesheet.png") -504px -294px; }
 /*.game-pb .usesAllSprites .item-image.templeball { background: url("images/mzm_full_spritesheet.png") -546px -294px; }*/
 .game-ph .usesAllSprites .item-image.omega { background: url("images/mzm_full_spritesheet.png") -588px -294px; }
 .game-ph .usesAllSprites .item-image.arc1 { background: url("images/mzm_full_spritesheet.png") -630px -294px; }
@@ -340,7 +343,7 @@
 .game-mf .usesAllSprites .item-image.powerBeam { background: url("images/mzm_full_spritesheet.png") 0 -378px; }*/
 /*.game-mf .usesAllSprites .item-image.fusion { background: url("images/mzm_full_spritesheet.png") -42px -378px; }*/
 /*.game-mom .usesAllSprites .item-image.unknown { background: url("images/mzm_full_spritesheet.png") -84px -378px; }*/
-/*.game-md .usesAllSprites .item-image.omega { background: url("images/mzm_full_spritesheet.png") -126px -378px; }*/
+.game-md .usesAllSprites .item-image.omegaCannonD { background: url("images/mzm_full_spritesheet.png") -126px -378px; }
 .game-mp2e .usesAllSprites .item-image.chargeBeamE { background: url("images/mzm_full_spritesheet.png") -168px -378px; }
 .game-mp2e .usesAllSprites .item-image.energyTransferModule { background: url("images/mzm_full_spritesheet.png") -210px -378px; }
 .game-mp2e .usesAllSprites .item-image.violetTranslator { background: url("images/mzm_full_spritesheet.png") -252px -378px; }
@@ -398,7 +401,8 @@
 .game-mp3c .usesAllSprites .item-image.plasmaBeamC { background: url("images/mzm_full_spritesheet.png") -84px -504px; }
 .game-mp3c .usesAllSprites .item-image.novaBeam { background: url("images/mzm_full_spritesheet.png") -126px -504px; }
 .game-mp3c .usesAllSprites .item-image.hyperBeamC { background: url("images/mzm_full_spritesheet.png") -168px -504px; }
-.game-mp3c .usesAllSprites .item-image.grappleLasso { background: url("images/mzm_full_spritesheet.png") -210px -504px; }
+.game-mp3c .usesAllSprites .item-image.grappleLasso,
+.game-mp4b .usesAllSprites .item-image.grappleLasso { background: url("images/mzm_full_spritesheet.png") -210px -504px; }
 .game-mp3c .usesAllSprites .item-image.grappleSwing { background: url("images/mzm_full_spritesheet.png") -252px -504px; }
 .game-mp3c .usesAllSprites .item-image.grappleVoltage { background: url("images/mzm_full_spritesheet.png") -294px -504px; }
 .game-mp3c .usesAllSprites .item-image.hyperGrapple { background: url("images/mzm_full_spritesheet.png") -336px -504px; }
@@ -412,8 +416,8 @@
 .game-mp4b .usesAllSprites .item-image.legacySuit { background: url("images/mzm_full_spritesheet.png") -672px -504px; }
 
 .game-mp3c .usesAllSprites .item-image.energyCell { background: url("images/mzm_full_spritesheet.png") 0 -546px; }
-/*.game-mp3c .usesAllSprites .item-image.goldCredit { background: url("images/mzm_full_spritesheet.png") -42px -546px; }*/
-/*.game-mp3c .usesAllSprites .item-image.voucher { background: url("images/mzm_full_spritesheet.png") -84px -546px; }*/
+.game-mp3c .usesAllSprites .item-image.goldCredit { background: url("images/mzm_full_spritesheet.png") -42px -546px; }
+.game-mp3c .usesAllSprites .item-image.voucher { background: url("images/mzm_full_spritesheet.png") -84px -546px; }
 /*.game-msr .usesAllSprites .item-image.progressiveBeam,
 .game-mom .usesAllSprites .item-image.progressiveBeam,
 .game-mf .usesAllSprites .item-image.progressiveBeam,
@@ -483,9 +487,9 @@
 .game-mp4b .usesAllSprites .item-image.memoryFruit { background: url("images/mzm_full_spritesheet.png") -672px -630px; }
 
 .game-mp4b .usesAllSprites .item-image.bike { background: url("images/mzm_full_spritesheet.png") 0 -672px; }
-/*.game-mp4b .usesAllSprites .item-image.bikeBoost { background: url("images/mzm_full_spritesheet.png") -42px -672px; }*/
-/*.game-mp4b .usesAllSprites .item-image.bikeSlide { background: url("images/mzm_full_spritesheet.png") -84px -672px; }*/
-/*.game-mp4b .usesAllSprites .item-image.bikeProjectile { background: url("images/mzm_full_spritesheet.png") -126px -672px; }*/
+.game-mp4b .usesAllSprites .item-image.bikeBoost { background: url("images/mzm_full_spritesheet.png") -42px -672px; }
+.game-mp4b .usesAllSprites .item-image.bikeSlide { background: url("images/mzm_full_spritesheet.png") -84px -672px; }
+.game-mp4b .usesAllSprites .item-image.bikeProjectile { background: url("images/mzm_full_spritesheet.png") -126px -672px; }
 .game-mp4b .usesAllSprites .item-image.hoverBike { background: url("images/mzm_full_spritesheet.png") -168px -672px; }
 .game-mp4b .usesAllSprites .item-image.mechPart { background: url("images/mzm_full_spritesheet.png") -210px -672px; }
 /*.game-mzm .usesAllSprites .item-image.wallJumpBoots,

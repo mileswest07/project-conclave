@@ -6,10 +6,10 @@
 */
 
 let main = {
-  
+
   /*
     Dictionary of games and titles supported
-    
+
     Keys: the values to be used by the HTML control components and browser query string
     Values: the externally-named JSON files and internal property values attributed to those games
   */
@@ -41,7 +41,7 @@ let main = {
     "z3": "alttp", // The Legend of Zelda: A Link to the Past
     "sotn": "sotn", // Castlevania: Symphony of the Night (PSX)
   },
-  
+
   /*
     Local directory leading to the JSON files containing game data;
     no trailing or starting slashes needed
@@ -50,20 +50,64 @@ let main = {
 };
 
 (() => {
-  
+
   /*
     Current list of games for unification debug methods to track.
     Should ignore games that don't need to be tracked for usage.
-    
+
     Currently only targeting official Metroid titles.
   */
   const checklistGameList = ["m1","mzm","mp","pb","ph","mp2e","mp3c","mp4b","m2ros","msr","sm","mom","mf","md"];
-  
-  
+
+  /*
+    Current list of throwaway ItemID values for blank, unused, empty, or unset item IDs.
+  */
+  const throwawayBlankItemIDs = ["unused", "empty", "none", "_____"];
+
+  /*
+    Current list of games to skip for tracking itemID and sprite ID checks.
+  */
+  const untrackedGamesList = ["thf", "aol", "alttp", "sotn"];
+
+  /*
+    Current list of itemIDs to skip for tracking missing usage.
+
+    TODO: maybe trim this list, AND fill in the relevant missing items in the database.
+  */
+  const untrackedItemsList = [
+    "samus",
+    "modChipA", "modChipB", "modChipC", "modChipS",
+    "nothing", "randomizer", "itemOrb", "itemCube",
+    "doubleDamageA", "doubleDamage", "invisibility",
+    // "bikeBoost", "bikeSlide", "bikeProjectile",
+    "monsterSuit",
+    "hydroSuit", "superBombs",
+    "magneticShield", "aquadiaKey",
+    "emergencyPistol",
+    "waveBeamC",
+    "hyperBeamS",
+    "beamCombo",
+    "accelExpansion", "flashShiftExpansion",
+    "dna",
+    "birdSeal",
+    "missileKey",
+    "artifactBird", "artifactElder", "artifactLifegiver", "artifactNature", "artifactNewborn", "artifactSpirit", "artifactStrength", "artifactSun", "artifactTruth", "artifactWarrior", "artifactWild", "artifactWorld",
+    "forestKey", "forgeKey", "frostKey", "volcanoKey", "minesKey",
+    "crocboss", "ghostboss", "fishboss", "brainboss",
+    "regionKeycard1", "regionKeycard2", "bossKeycard",
+    "wormboss", "mothboss", "mechboss",
+  ];
+  const itemExceptionList = [...throwawayBlankItemIDs, ...untrackedItemsList];
+
+  // TODO: see about reducing these?
+  const untrackedExtraItemsList = [
+    "battery", "eball", "gunshipS", "monsters", "starshipZ", "zipline", "monsterDna", "animals", "starshipF", "gunshipP", "gunshipC", "birdObservatoryCargo", "theronianBomb", "bryyoGeneratorCargo", "bryyoGolemHeadCargo"
+  ];
+
   /*
     Utility function. Makes copies of an array applying a filter to it. Entries that qualify under the filter will be
     added to the first array, and those that do not qualify will apply to the second array.
-    
+
     @param baseArray Original list of values; will not be edited.
     @param predicate The function which determines whether array goes to Left (returns true) or Right (returns false)
   */
@@ -75,7 +119,7 @@ let main = {
       [[], []]
     );
   }
-  
+
   /*
     Debugging function to search for item by ID
     and if it is found and used, output which game it's used in.
@@ -97,18 +141,18 @@ let main = {
   /*
     Utility function. Checks against a hardcoded list of gameIDs and if it qualifies, it will
     add a value to a Set added as parameters.
-    
+
     @param itemSet A Set intended to be the destination if item qualifies
     @param currentGame Qualifier gameID, as a string
     @param addThisValue Value intended to be added to the set if item qualifies
   */
   function addItemToSetIfGameNotInList(itemSet, currentGame, addThisValue) {
-    if (!["thf", "aol", "alttp", "sotn"].includes(currentGame) && !["unused", "empty", "none", "_____"].includes(addThisValue)) {
+    if (!untrackedGamesList.includes(currentGame) && !itemExceptionList.includes(addThisValue)) {
       itemSet.add(addThisValue);
       signifyIfItemUsed(addThisValue, currentGame);
     }
   }
-  
+
   /*
     Debugging function to generate a new master list of placeholder IDs.
     Depends upon the style ruleset in iconMapping.css.
@@ -129,7 +173,7 @@ let main = {
               if (splitSelector.length > 1) {
                 for (let k = 0; k < splitSelector.length; k++) {
                   let isolatedSelector = splitSelector[k].trim();
-                  
+
                   let actualId = isolatedSelector.split('.item-image.');
                   if (actualId.length > 1 && actualId[0].length === 0) {
                     if (runningString.length > 0) {
@@ -154,8 +198,19 @@ let main = {
         console.warn("cannot access", sheet.href, e);
       }
     }
-    
-    return runningString.replace(/"/g, '').split(', ');
+
+    const collectedIds = runningString.replace(/"/g, '').split(', ');
+    let finalizedList = new Set();
+
+    // Now filter out the exceptions in the list
+    for (let j = 0; j < collectedIds.length; j++) {
+      if (!itemExceptionList.includes(collectedIds[j])) {
+        finalizedList.add(collectedIds[j]);
+      }
+    }
+    const returnValue = Array.from(finalizedList);
+
+    return returnValue;
   }
   
   /*
@@ -165,7 +220,7 @@ let main = {
   */
   function grabAllMZMSprites() {
     let runningObject = {};
-    
+
     const foundStyleSheets = document.styleSheets;
     for (let i = 0; i < foundStyleSheets.length; i++) {
       const sheet = foundStyleSheets[i];
@@ -179,18 +234,18 @@ let main = {
               if (splitSelector.length > 1) {
                 for (let k = 0; k < splitSelector.length; k++) {
                   let isolatedSelector = splitSelector[k].trim();
-                  
+
                   let actualId = isolatedSelector.split('.item-image.');
                   if (actualId.length > 1) {
                     if (actualId[0].includes('.game-')) {
                       let gameLongerName = actualId[0].split('.game-');
                       let gameId = gameLongerName[1].split(' .usesAllSprites ');
                       gameId = gameId[0];
-                      
+
                       if (!runningObject.hasOwnProperty(gameId)) {
                         runningObject[gameId] = '';
                       }
-                      
+
                       if (runningObject[gameId].length > 0) {
                         runningObject[gameId] += `, `
                       }
@@ -205,11 +260,11 @@ let main = {
                     let gameLongerName = actualId[0].split('.game-');
                     let gameId = gameLongerName[1].split(' .usesAllSprites ');
                     gameId = gameId[0];
-                    
+
                     if (!runningObject.hasOwnProperty(gameId)) {
                       runningObject[gameId] = '';
                     }
-                    
+
                     if (runningObject[gameId].length > 0) {
                       runningObject[gameId] += `, `
                     }
@@ -224,9 +279,9 @@ let main = {
         console.warn("cannot access", sheet.href, e);
       }
     }
-    
+
     let returnObject = {};
-    
+
     for (const [game, runningString] of Object.entries(runningObject)) {
       let arrayOfIds = runningString.split(', ');
       let setOfIds = new Set(arrayOfIds);
@@ -238,10 +293,10 @@ let main = {
       }
       returnObject[game] = gameObject;
     }
-    
+
     return {...returnObject};
   }
-  
+
   /*
     Debugging function to go through all items and image icon usages.
     Takes two parameters, both Boolean values.
@@ -251,15 +306,15 @@ let main = {
     the count of all nodeTypes and instances across data.items, data.bosses, and data.extras,
     the total count of all of those nodeType instances,
     and any iconIDs not currently in use across all games.
-    
+
     @param doProcessItemOrder Appends Item Order report if true
     @param doProcessUnifiedSprites Appends MZM Item Graphics report if true
-    
+
     If Flag1 is passes with true, an additional report including projected item acquisition order
     will be included. This can help determine if there are gaps between itemIDs, though modifying
     these values may affect both Tracker layout and Explorer mapping references, so adjust these
     at your own risk!
-    
+
     If Flag2 is passes with true, an additional report including MZM Item Graphics will be
     included. This report includes the list of all MZM Item iconIDs currently in use, as well as
     those that are referenced in the CSS file but not in use in the data, and
@@ -275,18 +330,20 @@ let main = {
     let totalExtraCount = 0;
     let totalBossCount = 0;
     let aFailureHasOccurred = false;
-    
+    const skipMissingItemsFromTheseGames = [...untrackedGamesList, "mpff"];
+    const skipExtraIDs = [...throwawayBlankItemIDs, ...untrackedExtraItemsList];
+
     console.group("Scanning Data for Lint");
-    
+
     let masterIDList = grabAllPlaceholderIds();
     let unifiedIDCollection = grabAllMZMSprites();
-    
+
     let gamesKeys = [...Object.values(main.games)];
-    
+
     if (doProcessItemOrder) {
       console.groupCollapsed("Item Order report");
     }
-    
+
     for (let i = 0; i < gamesKeys.length; i++) {
       let currentGame = gamesKeys[i];
       try {
@@ -297,7 +354,7 @@ let main = {
         let itemOrder = [];
         let missingItems = [];
         let doesChecklist = checklistGameList.includes(currentGame);
-        
+
         for (let j = 0; j < currentData.items.length; j++) {
           let item = currentData.items[j];
           if (["boss", "battle"].includes(item.nodeType)) {
@@ -329,9 +386,9 @@ let main = {
             typeCount[type] = 1;
           }
         }
-        
+
         let runningChecklistLayout = Object.values(currentData.checklistLayouts).flat();
-        
+
         if (runningChecklistLayout) {
           for (let j = 0; j < runningChecklistLayout.length; j++) {
             let item = runningChecklistLayout[j];
@@ -355,7 +412,7 @@ let main = {
             }
           }
         }
-        
+
         for (let j = 0; j < currentData.extras.length; j++) {
           let item = currentData.extras[j];
           if (!item.id || item.id === "-") {
@@ -363,6 +420,15 @@ let main = {
           }
           ++totalExtraCount;
           addItemToSetIfGameNotInList(greaterItemSet, currentGame, item.id);
+          /* MIGHT BE OVERCOOKING? */
+          if (doesChecklist && unifiedIDCollection[currentGame]) {
+            const useSprite = Object.hasOwn(item, 'sprite');
+            const propSprite = useSprite ? item.sprite : item.id;
+            if (!skipExtraIDs.includes(propSprite)) {
+              unifiedIDCollection[currentGame][propSprite] += 1;
+            }
+          }
+          /* END OVERCOOKING */
           let type = item.nodeType || "other extra";
           if (typeCount[type]) {
             typeCount[type] += 1;
@@ -370,7 +436,7 @@ let main = {
             typeCount[type] = 1;
           }
         }
-        
+
         for (let j = 0; j < currentData.bosses.length; j++) {
           let boss = currentData.bosses[j];
           ++totalBossCount;
@@ -381,15 +447,15 @@ let main = {
             typeCount[type] = 1;
           }
         }
-        
+
         let duplicateCollection = new Set();
-        
+
         for (const [keyid, count] of Object.entries(itemCount)) {
           if (count > 1) {
             duplicateCollection.add(keyid);
           }
         }
-        
+
         duplicateCollection = [...duplicateCollection];
         if (duplicateCollection.length > 0) {
           if (dupesPerGame[currentGame]) {
@@ -398,10 +464,10 @@ let main = {
             dupesPerGame[currentGame] = duplicateCollection;
           }
         }
-        
+
         if (doProcessItemOrder) {
           console.debug(`item order for game ${currentGame}:`, itemOrder.map(item => `${item.itemId}: ${item.name} (${item.nodeType})`));
-          if (!["mpff", "thf", "aol", "alttp", "sotn"].includes(currentGame) && missingItems.length) {
+          if (!skipMissingItemsFromTheseGames.includes(currentGame) && missingItems.length) {
             console.debug("   missing items:", missingItems.map(item => `${item.name} (${item.nodeType})`));
           }
         }
@@ -411,18 +477,18 @@ let main = {
         console.error(e);
       }
     }
-    
+
     if (doProcessItemOrder) {
       console.groupEnd();
     }
-    
+
     let totalTypeCount = Object.values(typeCount).reduce((sum, count) => sum + count, 0);
-    
+
     greaterItemSet = [...greaterItemSet];
-    
-    let itemIdsUnused = masterIDList.filter((eachItem) => !greaterItemSet.includes(eachItem) && !["unused", "empty", "none", "_____"].includes(eachItem));
-    let itemIdsWithoutGraphics = greaterItemSet.filter((eachItem) => !masterIDList.includes(eachItem) && !["unused", "empty", "none", "_____"].includes(eachItem));
-    
+
+    let itemIdsUnused = masterIDList.filter((eachItem) => !greaterItemSet.includes(eachItem) && !throwawayBlankItemIDs.includes(eachItem));
+    let itemIdsWithoutGraphics = greaterItemSet.filter((eachItem) => !masterIDList.includes(eachItem) && !throwawayBlankItemIDs.includes(eachItem));
+
     console.groupCollapsed("Total Linting report");
     console.debug("item IDs confirmed used:", greaterItemSet);
     console.debug("total item uses:", totalItemCount);
@@ -437,9 +503,8 @@ let main = {
       that is not allocated to any items in data/*.json .
       Note that this is meant to cover icons under properties [items, checklistLayout, and extras],
       but does not cover icons that may be used under other properties [bosses, areas, or map].
-      This code may be updated in the future to include those. 
     */
-    console.info("item IDs not used:", itemIdsUnused);
+    console.info("item IDs not used:", itemIdsUnused.length > 0 ? itemIdsUnused : 'none');
     if (itemIdsWithoutGraphics.length > 0) {
       /*
         Indicates there is a missing placeholder icon on placeholders.png ,
@@ -452,7 +517,7 @@ let main = {
       console.warn("doublecheck graphics for:", itemIdsWithoutGraphics);
     }
     console.groupEnd();
-    
+
     if (doProcessUnifiedSprites) {
       let unifiedReport = {};
       console.groupCollapsed("Unified Sprites report");
@@ -471,7 +536,7 @@ let main = {
             unifiedReport[gameName].unused.push(itemName);
           }
         }
-        
+
         const hasNoneUnused = unifiedReport[gameName].unused.length === 0;
         const hasNoneMissing = unifiedReport[gameName].missing.length === 0;
         const shallShortcut = hasNoneUnused && hasNoneMissing;
@@ -509,7 +574,7 @@ let main = {
     }
     console.groupEnd();
   }
-  
+
   /*
     Debugging function to consolidate all valid and updated JSON files into one.
     Output of stringified JSON object will be sent to console. Currently investigating having the output
@@ -520,10 +585,10 @@ let main = {
     let runningJson = {};
     let gameValues = Object.values(main.games);
     let listOfPromises = [];
-    
+
     for (let i = 0; i < gameValues.length; i++) {
       const currentGame = gameValues[i];
-      
+
       let incomingPromise = fetch(`${main.jsonDir}/${currentGame}.json`)
         .then(response => response.json())
         .then(data => {
@@ -543,11 +608,11 @@ let main = {
       // navigator.clipboard.writeText(jsonified);
     });
   }
-  
+
   function start() {
-    
+
   }
-  
+
   main.partition = partition;
   main.scanDataForLint = scanDataForLint;
   main.consolidateJson = consolidateJson;

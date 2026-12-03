@@ -22,10 +22,12 @@ let keyslots = {};
   
   const z1m1List = ["m", "z1"];
   const smz3List = ["s", "z3"];
-  const fangamesList = ["rd", "mc", "a", "t", "p2d", "mpo", "n",];
+
+  const fangamesList = ["rd", "mc", "a", "t", "p2d", "mpo", "n", "ana", "aona", "boz", "bw"];
   const allMetroidList = ["m", "z", "p", "pb", "h", "e", "c", "ff", "b", "ros", "r", "s", "o", "f", "d"];
   const allZeldaList = ["z1", "z2", "z3"];
   const allCastlevaniaList = ["sotn"];
+  const kellyCrystalGames = ["mna", "mana", "mboz", "mbw", "mng", "mttne"];
   
   const nonstandardizedList = ["thf", "aol", "alttp", "sotn"];
   
@@ -1102,7 +1104,14 @@ let keyslots = {};
         newSection.classList.add("child-field");
         newSection.classList.add("game-" + gameId);
       } else {
-        newSection.className = "flex-field child-field game-" + gameId
+        newSection.className = "flex-field child-field game-" + gameId;
+      }
+      if (kellyCrystalGames.includes(gameId)) {
+        if (newSection.classList) {
+          newSection.classList.add("game-mkc");
+        } else {
+          newSection.className += " game-mkc";
+        }
       }
       newSection.id = itemFieldName;
       
@@ -1506,7 +1515,7 @@ let keyslots = {};
     // console.log(foundStyleSheets);
     
     const skipGamesListForAll = [...nonstandardizedList];
-    const skipGamesListForMZMItems = [...skipGamesListForAll, "mrd", "p2d", "mpo", "mcon", "am2r", "mng", "mttne", "mpff"];
+    const skipGamesListForMZMItems = [...skipGamesListForAll, "mrd", "p2d", "mpo", "mcon", "am2r", ...kellyCrystalGames, "mpff"];
     const skipGamesListForSprites = [...skipGamesListForAll];
     const skipGamesListForPlaceholders = [...skipGamesListForAll];
     
@@ -1542,6 +1551,9 @@ let keyslots = {};
             if (hasSpriteAttribute) {
               elementName = element.sprite;
               findStyleString = `.game-${currentGame} .usesSprite .item-image.${elementName}`;
+              if (kellyCrystalGames.includes(currentGame)) {
+                findStyleString = `.game-mkc .usesSprite .item-image.${elementName}`;
+              }
               trackingSprites = true;
             } else {
               elementName = element.id;
@@ -1897,6 +1909,13 @@ let keyslots = {};
               }
             }
             tracker.currentGame = incomingGame;
+            if (kellyCrystalGames.includes(incomingGame)) {
+              if (document.body.classList) {
+                document.body.classList.add("game-mkc");
+              } else {
+                document.body.className += " game-mkc";
+              }
+            }
             if (document.body.classList) {
               document.body.classList.add("game-" + incomingGame);
             } else {

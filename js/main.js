@@ -121,6 +121,24 @@ let main = {
   }
 
   /*
+    Utility function. Searches for a value within a key-value object, and returns the key.
+    Returns null if not found.
+
+    @param dict Original object of key-value pairs. Will not be edited.
+    @param searchValue The value to search for. Matches only first found instance.
+  */
+  function findKey(dict, searchValue) {
+    let returnKey = null;
+    for (const [key, value] of Object.entries(dict)) {
+      if (value == searchValue) {
+        returnKey = key;
+        break;
+      }
+    }
+    return returnKey;
+  }
+
+  /*
     Debugging function to search for item by ID
     and if it is found and used, output which game it's used in.
     Requires hardcoded value to search against.
@@ -159,36 +177,29 @@ let main = {
     Returns an array of strings, a new masterIDList.
   */
   function grabAllPlaceholderIds() {
-    let runningString = '';
+    const collectedIds = [];
     const foundStyleSheets = document.styleSheets;
-    for (let i = 0; i < foundStyleSheets.length; i++) {
-      const sheet = foundStyleSheets[i];
+    for (const sheet of foundStyleSheets) {
       try {
         const ruleset = sheet.rules || sheet.cssRules;
         if (ruleset && sheet && sheet.ownerNode && sheet.ownerNode.attributes && sheet.ownerNode.attributes.href) {
           let cssFile = sheet.ownerNode.attributes.href.nodeValue;
-          for (let j = 0; j < ruleset.length; j++) {
-            if (ruleset[j].constructor.name === "CSSStyleRule") {
-              let splitSelector = ruleset[j].selectorText.split(',');
+          for (const ruleitem of ruleset) {
+            if (ruleitem.constructor.name === "CSSStyleRule") {
+              let splitSelector = ruleitem.selectorText.split(',');
               if (splitSelector.length > 1) {
-                for (let k = 0; k < splitSelector.length; k++) {
-                  let isolatedSelector = splitSelector[k].trim();
+                for (const selector of splitSelector) {
+                  let isolatedSelector = selector.trim();
 
                   let actualId = isolatedSelector.split('.item-image.');
                   if (actualId.length > 1 && actualId[0].length === 0) {
-                    if (runningString.length > 0) {
-                      runningString += `, `;
-                    }
-                    runningString += `"${actualId[1]}"`;
+                    collectedIds.push(actualId[1]);
                   }
                 }
               } else {
-                let actualId = ruleset[j].selectorText.split('.item-image.');
+                let actualId = ruleitem.selectorText.split('.item-image.');
                 if (actualId.length > 1 && actualId[0].length === 0) {
-                  if (runningString.length > 0) {
-                    runningString += `, `;
-                  }
-                  runningString += `"${actualId[1]}"`;
+                  collectedIds.push(actualId[1]);
                 }
               }
             }
@@ -199,14 +210,11 @@ let main = {
       }
     }
 
-    const collectedIds = runningString.replace(/"/g, '').split(', ');
     let finalizedList = new Set();
 
     // Now filter out the exceptions in the list
-    for (let j = 0; j < collectedIds.length; j++) {
-      if (!itemExceptionList.includes(collectedIds[j])) {
-        finalizedList.add(collectedIds[j]);
-      }
+    for (const collectedId of collectedIds) {
+      addItemToSetIfGameNotInList(finalizedList, "", collectedId);
     }
     const returnValue = Array.from(finalizedList);
 
@@ -222,20 +230,17 @@ let main = {
     let runningObject = {};
 
     const foundStyleSheets = document.styleSheets;
-    for (let i = 0; i < foundStyleSheets.length; i++) {
-      const sheet = foundStyleSheets[i];
+    for (const sheet of foundStyleSheets) {
       try {
         const ruleset = sheet.rules || sheet.cssRules;
         if (ruleset && sheet && sheet.ownerNode && sheet.ownerNode.attributes && sheet.ownerNode.attributes.href) {
           let cssFile = sheet.ownerNode.attributes.href.nodeValue;
           if (cssFile === 'allspritesMapping.css') {
-            for (let j = 0; j < ruleset.length; j++) {
-              let splitSelector = ruleset[j].selectorText.split(',');
+            for (const ruleitem of ruleset) {
+              let splitSelector = ruleitem.selectorText.split(',');
               if (splitSelector.length > 1) {
-                for (let k = 0; k < splitSelector.length; k++) {
-                  let isolatedSelector = splitSelector[k].trim();
-
-                  let actualId = isolatedSelector.split('.item-image.');
+                for (const isolatedSelector of splitSelector) {
+                  let actualId = isolatedSelector.trim().split('.item-image.');
                   if (actualId.length > 1) {
                     if (actualId[0].includes('.game-')) {
                       let gameLongerName = actualId[0].split('.game-');
@@ -254,7 +259,7 @@ let main = {
                   }
                 }
               } else {
-                let actualId = ruleset[j].selectorText.split('.item-image.');
+                let actualId = ruleitem.selectorText.split('.item-image.');
                 if (actualId.length > 1) {
                   if (actualId[0].includes('.game-')) {
                     let gameLongerName = actualId[0].split('.game-');
@@ -288,8 +293,8 @@ let main = {
       let filteredArray = Array.from(setOfIds);
       let sortedArray = filteredArray.sort();
       let gameObject = {};
-      for (let i = 0; i < sortedArray.length; i++) {
-        gameObject[sortedArray[i]] = 0;
+      for (const sortedItem of sortedArray) {
+        gameObject[sortedItem] = 0;
       }
       returnObject[game] = gameObject;
     }
@@ -297,30 +302,30 @@ let main = {
     return {...returnObject};
   }
 
-  /*
-    Debugging function to go through all items and image icon usages.
-    Takes two parameters, both Boolean values.
-    By default, the script will perform the main linting scan, which will report metrics such as
-    the full list of used iconIDs, the usage count for all items across all data.items lists,
-    any instances where the iconID is used multiple times within a game,
-    the count of all nodeTypes and instances across data.items, data.bosses, and data.extras,
-    the total count of all of those nodeType instances,
-    and any iconIDs not currently in use across all games.
-
-    @param doProcessItemOrder Appends Item Order report if true
-    @param doProcessUnifiedSprites Appends MZM Item Graphics report if true
-
-    If Flag1 is passes with true, an additional report including projected item acquisition order
-    will be included. This can help determine if there are gaps between itemIDs, though modifying
-    these values may affect both Tracker layout and Explorer mapping references, so adjust these
-    at your own risk!
-
-    If Flag2 is passes with true, an additional report including MZM Item Graphics will be
-    included. This report includes the list of all MZM Item iconIDs currently in use, as well as
-    those that are referenced in the CSS file but not in use in the data, and
-    those that are referenced in the data but not in the CSS. This data can be used to determine
-    if additional graphics need to be made, or if more itemID data points need to be made to
-    accommodate the unused graphics.
+  /**
+   * Debugging function to go through all items and image icon usages.
+   * Takes two parameters, both Boolean values.
+   * By default, the script will perform the main linting scan, which will report metrics such as
+   * the full list of used iconIDs, the usage count for all items across all data.items lists,
+   * any instances where the iconID is used multiple times within a game,
+   * the count of all nodeTypes and instances across data.items, data.bosses, and data.extras,
+   * the total count of all of those nodeType instances,
+   * and any iconIDs not currently in use across all games.
+   *
+   * @param doProcessItemOrder Appends Item Order report if true
+   * @param doProcessUnifiedSprites Appends MZM Item Graphics report if true
+   *
+   * If Flag1 is passes with true, an additional report including projected item acquisition order
+   * will be included. This can help determine if there are gaps between itemIDs, though modifying
+   * these values may affect both Tracker layout and Explorer mapping references, so adjust these
+   * at your own risk!
+   *
+   * If Flag2 is passes with true, an additional report including MZM Item Graphics will be
+   * included. This report includes the list of all MZM Item iconIDs currently in use, as well as
+   * those that are referenced in the CSS file but not in use in the data, and
+   * those that are referenced in the data but not in the CSS. This data can be used to determine
+   * if additional graphics need to be made, or if more itemID data points need to be made to
+   * accommodate the unused graphics.
   */
   async function scanDataForLint(doProcessItemOrder = true, doProcessUnifiedSprites = true) {
     let greaterItemSet = new Set();
@@ -329,7 +334,6 @@ let main = {
     let totalItemCount = 0;
     let totalExtraCount = 0;
     let totalBossCount = 0;
-    let aFailureHasOccurred = false;
     const skipMissingItemsFromTheseGames = [...untrackedGamesList, "mpff"];
     const skipExtraIDs = [...throwawayBlankItemIDs, ...untrackedExtraItemsList];
 
@@ -344,8 +348,7 @@ let main = {
       console.groupCollapsed("Item Order report");
     }
 
-    for (let i = 0; i < gamesKeys.length; i++) {
-      let currentGame = gamesKeys[i];
+    for (const currentGame of gamesKeys) {
       try {
         const response = await fetch(`${main.jsonDir}/${currentGame}.json`);
         const data = await response.json();
@@ -355,8 +358,7 @@ let main = {
         let missingItems = [];
         let doesChecklist = checklistGameList.includes(currentGame);
 
-        for (let j = 0; j < currentData.items.length; j++) {
-          let item = currentData.items[j];
+        for (const item of currentData.items) {
           if (["boss", "battle"].includes(item.nodeType)) {
             ++totalBossCount;
           } else {
@@ -390,12 +392,10 @@ let main = {
         let runningChecklistLayout = Object.values(currentData.checklistLayouts).flat();
 
         if (runningChecklistLayout) {
-          for (let j = 0; j < runningChecklistLayout.length; j++) {
-            let item = runningChecklistLayout[j];
+          for (const item of runningChecklistLayout) {
             if (item.hasOwnProperty("segments") && item.segments.length > 0) {
               let idsAddedDuringTheseSegments = new Set();
-              for (let k = 0; k < item.segments.length; k++) {
-                let segment = item.segments[k];
+              for (const segment of item.segments) {
                 if (!segment.id || segment.id === "-") {
                   continue;
                 }
@@ -413,8 +413,7 @@ let main = {
           }
         }
 
-        for (let j = 0; j < currentData.extras.length; j++) {
-          let item = currentData.extras[j];
+        for (const item of currentData.extras) {
           if (!item.id || item.id === "-") {
             continue;
           }
@@ -437,8 +436,7 @@ let main = {
           }
         }
 
-        for (let j = 0; j < currentData.bosses.length; j++) {
-          let boss = currentData.bosses[j];
+        for (const boss of currentData.bosses) {
           ++totalBossCount;
           let type = boss.nodeType || "boss";
           if (typeCount[type]) {
@@ -448,6 +446,7 @@ let main = {
           }
         }
 
+        // START need to review
         let duplicateCollection = new Set();
 
         for (const [keyid, count] of Object.entries(itemCount)) {
@@ -456,7 +455,7 @@ let main = {
           }
         }
 
-        duplicateCollection = [...duplicateCollection];
+        duplicateCollection = Array.from(duplicateCollection);
         if (duplicateCollection.length > 0) {
           if (dupesPerGame[currentGame]) {
             dupesPerGame[currentGame] = dupesPerGame[currentGame].concat(duplicateCollection);
@@ -464,6 +463,7 @@ let main = {
             dupesPerGame[currentGame] = duplicateCollection;
           }
         }
+        // END
 
         if (doProcessItemOrder) {
           console.debug(`item order for game ${currentGame}:`, itemOrder.map(item => `${item.itemId}: ${item.name} (${item.nodeType})`));
@@ -472,7 +472,6 @@ let main = {
           }
         }
       } catch (e) {
-        aFailureHasOccurred = true;
         console.error(`failed to fetch JSON for game ${currentGame}`);
         console.error(e);
       }
@@ -575,20 +574,20 @@ let main = {
     console.groupEnd();
   }
 
-  /*
-    Debugging function to consolidate all valid and updated JSON files into one.
-    Output of stringified JSON object will be sent to console. Currently investigating having the output
-    be sent to clipboard for quick pasting, but might need to set up a polyfill for that function.
-    ... Or not. The resulting JSON might be too large now, with all of the recent additions.
+  /**
+   * Debugging function to consolidate all valid and updated JSON files into one.
+   * Output of stringified JSON object will be sent to console. Currently investigating having the output
+   * be sent to clipboard for quick pasting, but might need to set up a polyfill for that function.
+   * ... Or not. The resulting JSON might be too large now, with all of the recent additions.
+   *
+   * @deprecated No longer needed, thanks to new data structure.
   */
   function consolidateJson() {
     let runningJson = {};
     let gameValues = Object.values(main.games);
     let listOfPromises = [];
 
-    for (let i = 0; i < gameValues.length; i++) {
-      const currentGame = gameValues[i];
-
+    for (const currentGame of gameValues) {
       let incomingPromise = fetch(`${main.jsonDir}/${currentGame}.json`)
         .then(response => response.json())
         .then(data => {
@@ -614,6 +613,7 @@ let main = {
   }
 
   main.partition = partition;
+  main.findKey = findKey;
   main.scanDataForLint = scanDataForLint;
   main.consolidateJson = consolidateJson;
   main.start = start;

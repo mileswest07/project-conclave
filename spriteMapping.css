@@ -212,6 +212,7 @@
 .game-mpo .usesSprite .item-image.artifact { background: url("images/mpo_spritesheet.png") -42px -168px; }
 .game-mpo .usesSprite .item-image.energy { background: url("images/mpo_spritesheet.png") -84px -168px; }
 .game-mpo .usesSprite .item-image.power { background: url("images/mpo_spritesheet.png") -126px -168px; }
+.game-mpo .usesSprite .item-image.long { background: url("images/mpo_spritesheet.png") -168px -168px; }
 
 /********* MPH - METROID PRIME: HUNTERS (DS) *********/
 .game-ph .usesAllSprites .item-image,

@@ -70,6 +70,8 @@
 #expansion-monsterDna-19-10x:hover > .item-image ~ .hint-image,
 #item-fireSpell-4:hover > .item-image ~ .hint-image,
 #item-dashSpell-4x:hover > .item-image ~ .hint-image,
+#item-chargeBeamP-20:hover > .item-image ~ .hint-image,
+#item-longBeam-20x:hover > .item-image ~ .hint-image,
 .item.can-level-up:hover > .item-image:not(.deselected) ~ .level-up-image,
 .item.can-level-down:hover > .item-image:not(.deselected) ~ .level-down-image,
 .expansion.unlocked-up.can-level-up:hover > .item-image:not(.deselected) ~ .level-up-image,

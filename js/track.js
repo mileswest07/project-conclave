@@ -126,7 +126,52 @@ let keyslots = {};
       }
     }
   }
-  
+
+  function mpo_longBeam(setOrReturn) {
+    let targetId = `item-${setOrReturn ? 'chargeBeamP' : 'longBeam'}-20${setOrReturn ? '' : 'x'}`;
+    console.log(setOrReturn, targetId);
+    const source = document.getElementById(targetId);
+    let hintImage = source.querySelector(".hint-image");
+    if (setOrReturn) {
+      hintImage.alt = "Click middle mouse button to toggle Retro Mode off";
+    } else {
+      hintImage.alt = "Click middle mouse button to toggle Retro Mode on";
+    }
+    hintImage.title = hintImage.alt;
+
+    source.id = setOrReturn ? "item-longBeam-20x" : "item-chargeBeamP-20";
+    source.title = setOrReturn ? "Long Beam" : "Charge Beam";
+
+    const chargeBeamId = tracker.useSprites ? "charge" : "chargeBeamP";
+    const longBeamId = tracker.useSprites ? "long" : "longBeam";
+
+    if (source.firstChild.classList) { // browser compatibility logic
+      if (!setOrReturn || source.firstChild.classList.contains(longBeamId)) {
+        source.firstChild.classList.remove(longBeamId);
+        source.firstChild.classList.add(chargeBeamId);
+      } else {
+        source.firstChild.classList.remove(chargeBeamId);
+        source.firstChild.classList.add(longBeamId);
+      }
+    } else {
+      if (!setOrReturn || source.firstChild.className.has(longBeamId)) {
+        if (tracker.useSprites) {
+          source.firstChild.className += source.firstChild.className.replace(/\blong\b/g);
+        } else {
+          source.firstChild.className += source.firstChild.className.replace(/\blongBeam\b/g);
+        }
+        source.firstChild.className += ` ${chargeBeamId}`;
+      } else {
+        if (tracker.useSprites) {
+          source.firstChild.className += source.firstChild.className.replace(/\bcharge\b/g);
+        } else {
+          source.firstChild.className += source.firstChild.className.replace(/\bchargeBeamP\b/g);
+        }
+        source.firstChild.className += ` ${longBeamId}`;
+      }
+    }
+  }
+
   function fetchValueById(dom_id, undo) {
     const splitValues = dom_id.split('-');
     let fetched = 0;
@@ -196,13 +241,13 @@ let keyslots = {};
     let strippedId = id.split("-")[1];
     let found = tracker.readyPanels.find((element) => {
       if (element.hasOwnProperty("segments") && element.segments.length > 0) {
-        for (let j = 0; j < element.segments.length; j++) {
-          if (tracker.useLocale && element.segments[j].hasOwnProperty("locale") && element.segments[j].locale.hasOwnProperty(tracker.useLocale)) {
-            if (element.segments[j].locale[tracker.useLocale].id === strippedId) {
+        for (const currentSegment of element.segments) {
+          if (tracker.useLocale && currentSegment.hasOwnProperty("locale") && currentSegment.locale.hasOwnProperty(tracker.useLocale)) {
+            if (currentSegment.locale[tracker.useLocale].id === strippedId) {
               return true;
             }
           }
-          if (element.segments[j].id === strippedId) {
+          if (currentSegment.id === strippedId) {
             return true;
           }
         }
@@ -220,8 +265,8 @@ let keyslots = {};
       filteringArray = keyslots[found.slotType].filter(target => target != id);
     }
     if (filterAhead) {
-      for (let i = 0; i < filteringArray.length; i++) {
-        let target = document.getElementById(filteringArray[i]);
+      for (const foundKeyslot of filteringArray) {
+        let target = document.getElementById(foundKeyslot);
         if (!target) {
           continue;
         }
@@ -250,9 +295,9 @@ let keyslots = {};
       const isItemElement = e.target.parentElement.classList.contains("item");
       const isExpansionElement = e.target.parentElement.classList.contains("expansion");
       if (allMatchingItems) {
-        for (let i = 0; i < allMatchingItems.length; i++) {
+        for (const matchingItem of allMatchingItems) {
           itemName = isItemElement ? "item" : "expansion";
-          let findChild = [...allMatchingItems[i].childNodes].filter(el => el.className.split(" ").some(n => n.includes(itemName)))[0];
+          let findChild = [...matchingItem.childNodes].filter(el => el.className.split(" ").some(n => n.includes(itemName)))[0];
           let eventProp = {
             preventDefault: () => {},
             which: e.which,
@@ -379,6 +424,8 @@ let keyslots = {};
         if (tracker.selectedLayout !== "8x6") { // make exception for ZIIAOL
           aol_dashSpell(!document.getElementById("item-dashSpell-4x"));
         }
+      } else if (["mpo", "scramble"].includes(tracker.currentGame) && (e.target.parentElement.id.indexOf("item-longBeam") > -1 || e.target.parentElement.id.indexOf("item-chargeBeamP") > -1)) {
+        mpo_longBeam(!document.getElementById("item-longBeam-20x"));
       } else {
         clickOverlay(e);
       }
@@ -475,6 +522,8 @@ let keyslots = {};
         if (tracker.selectedLayout !== "8x6") { // make exception for ZIIAOL
           aol_dashSpell(!document.getElementById("item-dashSpell-4x"));
         }
+      } else if (["mpo", "scramble"].includes(tracker.currentGame) && (e.target.parentElement.id.indexOf("item-longBeam") > -1 || e.target.parentElement.id.indexOf("item-chargeBeamP") > -1)) {
+        mpo_longBeam(!document.getElementById("item-longBeam-20x"));
       } else {
         clickOverlay(e);
       }
@@ -572,18 +621,19 @@ let keyslots = {};
     if (!isSegment) {
       if (element.hasOwnProperty("segments") && element.segments.length > 0) {
         let segmentProgress = element.start;
-        for (let j = 0; j < element.segments.length; j++) {
+        for (let i = 0; i < element.segments.length; i++) {
+          const segment = element.segments[i];
           --segmentProgress;
           let segmentName = "";
           if (elementName && elementName.length) {
             segmentName = elementName;
-            if (element.segments[j].name && element.segments[j].name.length) {
-              segmentName += " - " + element.segments[j].name;
+            if (segment.name && segment.name.length) {
+              segmentName += " - " + segment.name;
             }
           } else {
-            segmentName = element.segments[j].name;
+            segmentName = segment.name;
           }
-          renderEntry(destination, element.segments[j], index + "-" + j, segmentName, element.segments.length > 1, segmentProgress <= 0 && j !== 0, element.segments.length);
+          renderEntry(destination, segment, index + "-" + i, segmentName, element.segments.length > 1, segmentProgress <= 0 && i !== 0, element.segments.length);
         }
         return;
       }
@@ -851,7 +901,22 @@ let keyslots = {};
       hint.title = hint.alt;
       wrapper.appendChild(hint);
     }
-    
+
+    if (["mpo", "scramble"].includes(tracker.currentGame) && wrapper.id === "item-chargeBeamP-20") {
+      let hint = document.createElement("img");
+      hint.src = "images/blank.png";
+      if (hint.classList) {
+        hint.classList.add("overlay-image");
+        hint.classList.add("hint-image");
+      } else {
+        hint.className = "overlay-image";
+        hint.className += " hint-image";
+      }
+      hint.alt = "Click middle mouse button to toggle Retro Mode on";
+      hint.title = hint.alt;
+      wrapper.appendChild(hint);
+    }
+
     destination.appendChild(wrapper);
   }
   
@@ -865,13 +930,7 @@ let keyslots = {};
     
     if (tracker.isScramble) {
       // UNDER CONSTRUCTION!
-      let gameKey;
-      for (const [key, value] of Object.entries(main.games)) {
-        if (value == tracker.currentGame) { // TODO: it can't be currentGame!
-          gameKey = key;
-          break;
-        }
-      }
+      let gameKey = main.findKey(main.games, tracker.currentGame); // TODO: it can't be currentGame! Figure out null case
       percentageWrapper = document.getElementById("" + gameKey + "-percentage-wrapper");
     } else {
       percentageWrapper = document.getElementById("percentage-wrapper");
@@ -903,13 +962,7 @@ let keyslots = {};
       let totalWrapper;
       if (tracker.isScramble) {
         // UNDER CONSTRUCTION!
-        let gameKey;
-        for (const [key, value] of Object.entries(main.games)) {
-          if (value == tracker.currentGame) { // TODO: it can't be currentGame!
-            gameKey = key;
-            break;
-          }
-        }
+        let gameKey = main.findKey(main.games, tracker.currentGame); // TODO: it can't be currentGame! Figure out null case
         totalWrapper = document.getElementById("" + gameKey + "-total-wrapper");
       } else {
         totalWrapper = document.getElementById("total-wrapper");
@@ -1078,8 +1131,7 @@ let keyslots = {};
     let menuPointer = document.getElementById("selection");
     menuPointer.remove();
     
-    for (let i = 0; i < gamesList.length; i++) {
-      const key = gamesList[i];
+    for (const key of gamesList) {
       const gameId = main.games[key];
       
       tracker.currentGame = gameId;
@@ -1087,6 +1139,7 @@ let keyslots = {};
       
       let foundItem = null;
       let gameName = "";
+      // exception, targetingData is HTMLOptionsCollection not array
       for (let i = 0; i < targetingData.length; i++) {
         if (targetingData[i].value == key) {
           foundItem = targetingData[i];
@@ -1265,14 +1318,14 @@ let keyslots = {};
           if (dataStruct.checklistLayouts && !Array.isArray(dataStruct.checklistLayouts)) {
             const layoutSpecifications = Object.keys(dataStruct.checklistLayouts);
             
-            for (let i = 0; i < layoutSpecifications.length; i++) {
+            for (const layoutSpec of layoutSpecifications) {
               let newOption = document.createElement("option");
-              newOption.value = layoutSpecifications[i];
-              newOption.innerText = layoutSpecifications[i];
-              if (dataStruct.hasOwnProperty("customLayoutLabels") && dataStruct.customLayoutLabels.hasOwnProperty(layoutSpecifications[i])) {
-                newOption.innerText = dataStruct.customLayoutLabels[layoutSpecifications[i]];
-              } else if (dataStruct.hasOwnProperty("defaultLayout") && dataStruct.defaultLayout === layoutSpecifications[i]) {
-                newOption.innerText = `Default (${layoutSpecifications[i]})`;
+              newOption.value = layoutSpec;
+              newOption.innerText = layoutSpec;
+              if (dataStruct.hasOwnProperty("customLayoutLabels") && dataStruct.customLayoutLabels.hasOwnProperty(layoutSpec)) {
+                newOption.innerText = dataStruct.customLayoutLabels[layoutSpec];
+              } else if (dataStruct.hasOwnProperty("defaultLayout") && dataStruct.defaultLayout === layoutSpec) {
+                newOption.innerText = `Default (${layoutSpec})`;
               }
               newOptions.push(newOption);
             }
@@ -1361,10 +1414,10 @@ let keyslots = {};
       
       let formToFind = document.forms["startupMenu"];
       
-      for (let i = 0; i < masterFilter.length; i++) {
-        let formItem = formToFind[masterFilter[i]];
+      for (const filteredGame of masterFilter) {
+        let formItem = formToFind[filteredGame];
         if (formItem) {
-          formItem.checked = cleanedSelection.includes(masterFilter[i]);
+          formItem.checked = cleanedSelection.includes(filteredGame);
         }
       }
     }
@@ -1385,8 +1438,7 @@ let keyslots = {};
   
   function makePanelsOutOfList(incomingArray, overrideData = {}) {
     let returnArray = [];
-    for (let i = 0; i < incomingArray.length; i++) {
-      let entry = incomingArray[i];
+    for (const entry of incomingArray) {
       if (entry.id === "-" || entry.lookupId === -1) {
         continue;
       }
@@ -1404,8 +1456,7 @@ let keyslots = {};
       let allPanels = [];
       let totalCount = 0;
       
-      for (let j = 0; j < tracker.workingData.items.length; j++) {
-        let item = tracker.workingData.items[j];
+      for (const item of tracker.workingData.items) {
         if (item.hasOwnProperty("segments") && item.segments.length) {
           allPanels = [...allPanels, ...makePanelsOutOfList(item.segments)];
         } else if (item.id === "-" || item.lookupId === -1) {
@@ -1435,32 +1486,31 @@ let keyslots = {};
       
       let panels = [];
       
-      for (let lo = 0; lo < tracker.workingData.checklistLayout.length; lo++) {
-        let entry = tracker.workingData.checklistLayout[lo];
+      for (const entry of tracker.workingData.checklistLayout) {
         if (entry.hasOwnProperty("disabled") && entry.disabled) {
           // console.log("skipping new", entry)
           continue;
         }
         let panel = {};
-        let hierarchyLookup = hierarchy.find(source => {
-          let lookupCode = source.bossId || source.itemId || source.extraId || -1;
+        let hierarchyLookup = hierarchy.find(({ bossId, itemId, extraId }) => {
+          let lookupCode = bossId || itemId || extraId || -1;
           return lookupCode === entry.lookupId;
         }) || {};
         panel = {...hierarchyLookup, ...entry};
         
         if (panel.hasOwnProperty("segments") && panel.segments.length) {
           let segmentList = panel.segments.filter(seg => !seg.hasOwnProperty("disabled") || !seg.disabled);
-          for (let slo = 0; slo < segmentList.length; slo++) {
-            let segmentBase = segmentList[slo];
+          for (let i = 0; i < segmentList.length; i++) {
+            let segmentBase = segmentList[i];
             if (segmentBase.hasOwnProperty("disabled") && segmentBase.disabled) {
               console.log("skipping new segment", segmentBase);
               continue;
             }
-            let segmentLookup = hierarchy.find(source => {
-              let lookupCode = source.bossId || source.itemId || source.extraId || -1;
+            let segmentLookup = hierarchy.find(({ bossId, itemId, extraId }) => {
+              let lookupCode = bossId || itemId || extraId || -1;
               return lookupCode === segmentBase.lookupId;
             }) || {};
-            segmentList[slo] = {...segmentLookup, ...segmentBase};
+            segmentList[i] = {...segmentLookup, ...segmentBase};
           }
           panel.segments = [...segmentList];
         }
@@ -1510,9 +1560,8 @@ let keyslots = {};
     const skipGamesListForSprites = [...skipGamesListForAll];
     const skipGamesListForPlaceholders = [...skipGamesListForAll];
     
-    for (let i = 0; i < foundStyleSheets.length; i++) {
+    for (const sheet of foundStyleSheets) {
       let ruleFound = false;
-      const sheet = foundStyleSheets[i];
       try {
         let ruleset = sheet.rules || sheet.cssRules;
         if (ruleset && sheet && sheet.ownerNode && sheet.ownerNode.attributes && sheet.ownerNode.attributes.href) {
@@ -1560,15 +1609,12 @@ let keyslots = {};
             // console.log(sheetType, findStyleString, trackingSprites);
             resultsFound[sheetType] = `unable to find style rule for ${trackingSprites ? 'sprite' : 'placeholder'} "${elementName}" in file ${cssFile}, ${scrambleMessage}`;
             
-            for (let j = 0; j < ruleset.length; j++) {
-              let currentRule = ruleset[j];
+            for (const currentRule of ruleset) {
               let splitSelector = currentRule.selectorText.split(',');
               if (splitSelector.length > 1) {
                 let splitBreak = false;
-                for (let k = 0; k < splitSelector.length; k++) {
-                  let isolatedSelector = splitSelector[k].trim();
-                  
-                  if (isolatedSelector === findStyleString) {
+                for (const isolatedSelector of splitSelector) {
+                  if (isolatedSelector.trim() === findStyleString) {
                     // console.info("located", findStyleString);
                     splitBreak = true;
                     ruleFound = true;
@@ -1806,8 +1852,8 @@ let keyslots = {};
       let formToFind = document.forms["startupMenu"];
       let selectedGames = [];
       
-      for (let i = 0; i < masterFilter.length; i++) {
-        let formItem = formToFind[masterFilter[i]];
+      for (const foundGame of masterFilter) {
+        let formItem = formToFind[foundGame];
         if (formItem && formItem.checked) {
           selectedGames.push(formItem.value);
         }
@@ -1829,8 +1875,8 @@ let keyslots = {};
     if (location.search.length) {
       const queryParams = location.search.split('?')[1].split('&');
       let queryDict = {};
-      for (let i = 0; i < queryParams.length; i++) {
-        const kv = queryParams[i].split('=');
+      for (const queryParam of queryParams) {
+        const kv = queryParam.split('=');
         let k = kv[0];
         let val = kv[1];
         val = decodeURIComponent(val);
@@ -1889,13 +1935,7 @@ let keyslots = {};
         .then(response => response.json())
         .then(data => {
           if (data.hasOwnProperty(incomingGame)) {
-            let game = null;
-            for (const [key, value] of Object.entries(main.games)) {
-              if (value == incomingGame) {
-                game = key;
-                break;
-              }
-            }
+            let game = main.findKey(main.games, incomingGame);
             tracker.currentGame = incomingGame;
             if (document.body.classList) {
               document.body.classList.add("game-" + incomingGame);
@@ -1904,6 +1944,7 @@ let keyslots = {};
             }
             tracker.workingData = data[incomingGame];
             let targetingData = document.forms["startupMenu"]["selectedGame"].options;
+            // exception, targetingData is HTMLOptionsCollection not array
             let foundItem = null;
             for (let i = 0; i < targetingData.length; i++) {
               if (targetingData[i].value == game) {
